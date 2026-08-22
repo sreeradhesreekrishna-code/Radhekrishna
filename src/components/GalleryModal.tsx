@@ -31,15 +31,6 @@ export function GalleryModal({ items, currentIndex, onClose, onSelectIndex }: Ga
     <Dialog open={currentIndex !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-4xl border-gold/40 bg-[#FFFDFC]/95 text-[#2B1208] p-2 backdrop-blur-2xl overflow-hidden">
         <div className="relative flex flex-col items-center justify-center">
-          {/* Close button */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 z-20 rounded-full bg-[#FFF8E8]/90 p-2 text-[#2B1208] hover:text-gold border border-gold/40 transition cursor-pointer"
-            aria-label="Close image"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
           {/* Navigation controls */}
           <button
             onClick={handlePrev}

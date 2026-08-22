@@ -74,7 +74,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Radhe Krishna Tapovan — Experience Divine Love & Inner Transformation" },
-      { name: "description", content: "A spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, and holistic transformation inspired by the eternal love of Radha and Krishna." },
+      { name: "description", content: "A spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, and holistic transformation inspired by the eternal love of Radhe and Krishna." },
       { name: "author", content: "Radhe Krishna Tapovan" },
       { property: "og:title", content: "Radhe Krishna Tapovan — Experience Divine Love" },
       { property: "og:description", content: "A spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, and holistic transformation." },
