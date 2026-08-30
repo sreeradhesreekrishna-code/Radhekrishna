@@ -32,6 +32,10 @@ import {
   Heart,
   Sun,
   BookOpen,
+  GraduationCap,
+  CheckCircle2,
+  ArrowRight,
+  Zap,
   Users,
   Compass,
   Check,
@@ -125,7 +129,38 @@ function Reveal({
       {children}
     </Comp>
   );
-}/* -------- Section Header (Centered) -------- */
+}/* -------- Traditional Temple Diya (Sacred Flame) Component -------- */
+export function TempleDiya({ className = "size-4 text-[#7A1717]" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={`inline-block shrink-0 ${className}`}
+      aria-hidden="true"
+    >
+      {/* Sacred Flame */}
+      <path
+        d="M12 2C10.5 4.5 9 6.8 9 9.5C9 11.5 10.3 13 12 13C13.7 13 15 11.5 15 9.5C15 6.8 13.5 4.5 12 2Z"
+        className="opacity-95"
+      />
+      {/* Inner flame light core */}
+      <path
+        d="M12 5.5C11.3 6.8 10.5 8 10.5 9.5C10.5 10.6 11.2 11.5 12 11.5C12.8 11.5 13.5 10.6 13.5 9.5C13.5 8 12.7 6.8 12 5.5Z"
+        fill="currentColor"
+        opacity="0.5"
+      />
+      {/* Diya Clay / Brass Oil Lamp Base */}
+      <path d="M4 14C4.5 18 8 20 12 20C16 20 19.5 18 20 14C20 13.5 19.5 13 18.8 13H5.2C4.5 13 4 13.5 4 14Z" />
+      {/* Pedestal Stand Base */}
+      <path
+        d="M9 20.5H15C15.5 20.5 16 21 16 21.5C16 22 15.5 22.5 15 22.5H9C8.5 22.5 8 22 8 21.5C8 21 8.5 20.5 9 20.5Z"
+        opacity="0.85"
+      />
+    </svg>
+  );
+}
+
+/* -------- Section Header (Centered) -------- */
 const SectionHeaderCenter = ({
   title,
   subtitle,
@@ -134,6 +169,13 @@ const SectionHeaderCenter = ({
   subtitle?: string;
 }) => (
   <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+    <div className="flex items-center justify-center gap-2.5 mb-2.5">
+      <TempleDiya className="size-3.5 text-[#D49D44]" />
+      <span className="h-px w-8 bg-[#D49D44]/40" />
+      <TempleDiya className="size-4 text-[#7A1717]" />
+      <span className="h-px w-8 bg-[#D49D44]/40" />
+      <TempleDiya className="size-3.5 text-[#D49D44]" />
+    </div>
     <h2 className="font-display text-3xl sm:text-4xl text-[#7A1717] font-normal tracking-tight">
       {title}
     </h2>
@@ -148,10 +190,14 @@ const SectionHeaderCenter = ({
 
 /* -------- Decorative Gold Lotus Separator -------- */
 const SacredDivider = () => (
-  <div className="my-16 flex items-center justify-center gap-4 opacity-75">
-    <span className="h-px w-20 sm:w-32 bg-gradient-to-r from-transparent to-gold/60" />
-    <span className="text-gold text-xs tracking-widest font-serif">❈  ॥  RADHE RADHE  ॥  ❈</span>
-    <span className="h-px w-20 sm:w-32 bg-gradient-to-l from-transparent to-gold/60" />
+  <div className="my-16 flex items-center justify-center gap-4 opacity-85">
+    <span className="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#D49D44]/60" />
+    <TempleDiya className="size-4 text-[#D49D44]" />
+    <span className="text-[#D49D44] text-xs uppercase tracking-[0.25em] font-serif font-bold">
+      RADHE RADHE
+    </span>
+    <TempleDiya className="size-4 text-[#D49D44]" />
+    <span className="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#D49D44]/60" />
   </div>
 );
 
@@ -173,6 +219,8 @@ function Navigation({ onOpenConsultation }: { onOpenConsultation: (program?: str
     { label: "About", href: "#about" },
     { label: "Experience", href: "#offerings" },
     { label: "Journeys", href: "#programs" },
+    { label: "Academy", href: "#academy" },
+    { label: "Store", href: "#store" },
     { label: "Seva", href: "#seva" },
     { label: "Tridevana", href: "#tridevana" },
     { label: "Contact", href: "#contact" },
@@ -263,6 +311,8 @@ export default function IndexPage() {
   const [legalType, setLegalType] = useState<"privacy" | "terms" | "refund" | null>(null);
   const [galleryModalIdx, setGalleryModalIdx] = useState<number | null>(null);
   const [productModalIdx, setProductModalIdx] = useState<number | null>(null);
+  const [storeModalIdx, setStoreModalIdx] = useState<number | null>(null);
+  const [activeStorePhoto, setActiveStorePhoto] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -275,6 +325,39 @@ export default function IndexPage() {
     title: `Sacred Item #${idx + 1}`,
     img,
     caption: "Radhe Krishna Tapovan Sacred Artifacts & Gemstone Collection",
+  }));
+
+  const storeGalleryModules = import.meta.glob<{ default: string }>(
+    "@/assets/store/*.{jpeg,jpg,png,JPEG,JPG,PNG}",
+    { eager: true }
+  );
+  const storeImages = Object.values(storeGalleryModules).map((m) => m.default);
+
+  const storePhotoDetails = [
+    {
+      title: "Store Showcase & Holy Altar Display",
+      subtitle: "Main Store Entrance & Curated Altar Collection",
+      caption: "Main entrance and curated devotional displays inside Radhe Krishna Spiritual Store.",
+    },
+    {
+      title: "Sacred Deities & Puja Artifacts",
+      subtitle: "Handcrafted Brass Vigrahas & Ritual Vessels",
+      caption: "Consecrated idols, traditional brass lamps, and sacred pooja essentials.",
+    },
+    {
+      title: "Meditation & Sadhana Collection",
+      subtitle: "Authentic Malas, Natural Incense & Spiritual Books",
+      caption: "Authentic japa malas, aromatic dhoop, essential oils, and Vedic wisdom books.",
+    },
+  ];
+
+  const storeItems = storeImages.map((img, idx) => ({
+    title: storePhotoDetails[idx]?.title || `Tapovan Store View #${idx + 1}`,
+    subtitle: storePhotoDetails[idx]?.subtitle || "Radhe Krishna Tapovan On-Site Store",
+    img,
+    caption:
+      storePhotoDetails[idx]?.caption ||
+      "Radhe Krishna Tapovan Spiritual Store — A divine shopping experience at the sanctuary.",
   }));
 
   const galleryItems = [
@@ -685,7 +768,393 @@ export default function IndexPage() {
         </div>
       </section>
 
-      {/* 08. CELEBRATIONS */}
+      {/* 08. ACADEMY */}
+      <section id="academy" className="py-16 sm:py-24 bg-[#FFFDF8] border-b border-[#A9691C]/20 relative overflow-hidden">
+        {/* Subtle decorative background glow */}
+        <div className="pointer-events-none absolute -left-32 top-1/3 size-[420px] rounded-full bg-[#D49D44]/10 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-1/4 size-[420px] rounded-full bg-[#7A1717]/5 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+          {/* Header Block */}
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D49D44]/40 bg-[#FFF8E8] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.28em] text-[#7A1717] mb-4 shadow-sm">
+                <TempleDiya className="h-4 w-4 text-[#7A1717]" />
+                <span>ACADEMY</span>
+                <TempleDiya className="h-4 w-4 text-[#7A1717]" />
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#2B1208] font-normal tracking-tight">
+                Ancient Wisdom.{" "}
+                <span className="text-[#7A1717] block sm:inline">Practical Learning.</span>
+              </h2>
+              <div className="gold-line mt-4 mx-auto w-32" />
+              <p className="mt-4 text-sm sm:text-base text-[#4B301B] font-sans leading-relaxed">
+                Explore the teachings and practices of sacred energy sciences, mineral frequencies, and holistic healing traditions — systematically structured for certified mastery and inner transformation.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* EXPLORE OUR PROGRAMS */}
+          <div className="mb-16">
+            <Reveal delay={80}>
+              <div className="text-center mb-8">
+                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
+                  Certified Masterclasses
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
+                  Explore Our Programs
+                </h3>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {/* Program 1: PRANIC HEALING */}
+              <Reveal delay={120}>
+                <div className="group rounded-3xl border border-[#A9691C]/25 bg-[#FFFFFF] p-7 sm:p-9 shadow-md hover:border-[#D49D44] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden">
+                  {/* Subtle top color bar */}
+                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#D49D44] via-[#7A1717] to-[#D49D44]" />
+
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D49D44]/30 bg-[#FFF8E8] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7A1717]">
+                        <Zap className="h-3.5 w-3.5 text-[#D49D44]" />
+                        <span>Energy Science</span>
+                      </span>
+                      <span className="text-xs font-semibold text-[#4B301B] font-sans">
+                        Cohort Certification
+                      </span>
+                    </div>
+
+                    <h4 className="font-display text-2xl sm:text-3xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition">
+                      PRANIC HEALING
+                    </h4>
+
+                    <p className="mt-3 text-xs sm:text-sm text-[#4B301B] leading-relaxed font-sans">
+                      Learn the systematic art and science of utilizing subtle life-force energy (Prana) to cleanse, balance, and rejuvenate the human energy body and alleviate physical and emotional imbalances.
+                    </p>
+
+                    {/* Meta info: Duration & Price */}
+                    <div className="mt-6 p-4 rounded-2xl border border-[#D49D44]/30 bg-[#FFF8E8]/70 flex items-center justify-between gap-4">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold flex items-center gap-1">
+                          <Clock className="h-3 w-3 text-[#7A1717]" />
+                          <span>Duration</span>
+                        </div>
+                        <div className="font-display text-base sm:text-lg font-bold text-[#2B1208] mt-0.5">
+                          3 Months
+                        </div>
+                      </div>
+                      <div className="h-8 w-px bg-[#A9691C]/20" />
+                      <div className="text-right">
+                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold">
+                          Energy Exchange
+                        </div>
+                        <div className="font-display text-xl sm:text-2xl font-extrabold text-[#7A1717] mt-0.5">
+                          ₹30,000
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Modules Checklist */}
+                    <ul className="mt-6 space-y-2.5 text-xs text-[#4B301B] font-sans border-t border-[#A9691C]/15 pt-5">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Aura scanning, 11 primary chakra diagnosis & energy anatomy</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Sweeping protocols to expel diseased & congested energies</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Distant healing, self-healing & energetic protection shields</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Supervised clinical practice sessions & certified credentials</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 pt-5 border-t border-[#A9691C]/15">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenConsultation("Academy Program: Pranic Healing (3 Months - ₹30,000)")}
+                      className="w-full btn-red-luxury inline-flex items-center justify-center gap-2 rounded-md py-3.5 text-xs font-bold uppercase tracking-[0.16em] cursor-pointer shadow-md group/btn"
+                    >
+                      <span>Explore Program & Enroll</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+                    </button>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Program 2: CRYSTAL HEALING */}
+              <Reveal delay={200}>
+                <div className="group rounded-3xl border border-[#A9691C]/25 bg-[#FFFFFF] p-7 sm:p-9 shadow-md hover:border-[#D49D44] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden">
+                  {/* Subtle top color bar */}
+                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#7A1717] via-[#D49D44] to-[#7A1717]" />
+
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D49D44]/30 bg-[#FFF8E8] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7A1717]">
+                        <Gem className="h-3.5 w-3.5 text-[#D49D44]" />
+                        <span>Gemstone Science</span>
+                      </span>
+                      <span className="text-xs font-semibold text-[#4B301B] font-sans">
+                        Cohort Certification
+                      </span>
+                    </div>
+
+                    <h4 className="font-display text-2xl sm:text-3xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition">
+                      CRYSTAL HEALING
+                    </h4>
+
+                    <p className="mt-3 text-xs sm:text-sm text-[#4B301B] leading-relaxed font-sans">
+                      Harness the crystalline frequencies of the earth. Learn how minerals, sacred geometries, and gemstone vibrations can be tuned to clear mental blocks, balance chakras, and manifest harmony.
+                    </p>
+
+                    {/* Meta info: Duration & Price */}
+                    <div className="mt-6 p-4 rounded-2xl border border-[#D49D44]/30 bg-[#FFF8E8]/70 flex items-center justify-between gap-4">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold flex items-center gap-1">
+                          <Clock className="h-3 w-3 text-[#7A1717]" />
+                          <span>Duration</span>
+                        </div>
+                        <div className="font-display text-base sm:text-lg font-bold text-[#2B1208] mt-0.5">
+                          3 Months
+                        </div>
+                      </div>
+                      <div className="h-8 w-px bg-[#A9691C]/20" />
+                      <div className="text-right">
+                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold">
+                          Energy Exchange
+                        </div>
+                        <div className="font-display text-xl sm:text-2xl font-extrabold text-[#7A1717] mt-0.5">
+                          ₹20,000
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Modules Checklist */}
+                    <ul className="mt-6 space-y-2.5 text-xs text-[#4B301B] font-sans border-t border-[#A9691C]/15 pt-5">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Crystal mineralogy, vibrational resonance & chakra pairing</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Cleansing, energizing & sacred programming of crystals</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Sacred geometry crystal grid layout design & space blessing</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                        <span>Starter healing crystal kit, layout diagrams & certification</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 pt-5 border-t border-[#A9691C]/15">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenConsultation("Academy Program: Crystal Healing (3 Months - ₹20,000)")}
+                      className="w-full btn-red-luxury inline-flex items-center justify-center gap-2 rounded-md py-3.5 text-xs font-bold uppercase tracking-[0.16em] cursor-pointer shadow-md group/btn"
+                    >
+                      <span>Explore Program & Enroll</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+                    </button>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+
+          {/* LEARN BEYOND THEORY (4 Pillars) */}
+          <div className="mb-16">
+            <Reveal delay={100}>
+              <div className="text-center mb-8">
+                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
+                  Our Pedagogical Foundation
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
+                  Learn Beyond Theory
+                </h3>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Authentic",
+                  subtitle: "Vedic & Energy Lineage",
+                  desc: "Rooted in sacred, time-tested Vedic traditions and authentic energy sciences transmitted without compromise.",
+                  icon: Flower2,
+                },
+                {
+                  title: "Practical",
+                  subtitle: "Experiential Sessions",
+                  desc: "Hands-on scanning drills, live healing practice, and guided partner protocols from the very first module.",
+                  icon: Zap,
+                },
+                {
+                  title: "Guidance",
+                  subtitle: "1-on-1 Mentorship",
+                  desc: "Direct mentorship and doubt-clearing circles with experienced acharyas and seasoned master practitioners.",
+                  icon: Compass,
+                },
+                {
+                  title: "Community",
+                  subtitle: "Spiritual Sangha",
+                  desc: "Join a lifelong global sangha of healers, monthly practice circles, and collaborative service initiatives.",
+                  icon: Users,
+                },
+              ].map((pillar, idx) => {
+                const IconComp = pillar.icon;
+                return (
+                  <Reveal key={pillar.title} delay={idx * 70}>
+                    <div className="h-full rounded-2xl border border-[#A9691C]/20 bg-[#FFFFFF] p-6 text-center hover:border-[#D49D44] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
+                      <div>
+                        <div className="size-12 mx-auto rounded-2xl bg-[#FFF8E8] border border-[#D49D44]/30 flex items-center justify-center text-[#7A1717] mb-4 group-hover:bg-[#7A1717] group-hover:text-[#FFF8E8] transition duration-300 shadow-sm">
+                          <IconComp className="h-6 w-6" />
+                        </div>
+                        <h4 className="font-display text-xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition">
+                          {pillar.title}
+                        </h4>
+                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#D49D44] mt-0.5">
+                          {pillar.subtitle}
+                        </div>
+                        <p className="mt-3 text-xs text-[#4B301B] font-sans leading-relaxed">
+                          {pillar.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* FROM KNOWLEDGE TO PRACTICE (5-Step Roadmap) */}
+          <div className="mb-16">
+            <Reveal delay={100}>
+              <div className="text-center mb-10">
+                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
+                  The Learning Arc
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
+                  From Knowledge to Practice
+                </h3>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150}>
+              <div className="rounded-3xl border border-[#D49D44]/30 bg-[#FFF8E8]/60 p-6 sm:p-10 shadow-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6 relative">
+                  {[
+                    { step: "01", name: "Learn", desc: "Absorb foundational energy philosophy, subtle anatomy & ethics." },
+                    { step: "02", name: "Experience", desc: "Awaken subtle sensory perception to scan and feel auric fields." },
+                    { step: "03", name: "Practice", desc: "Execute hands-on protocols and guided case studies under supervision." },
+                    { step: "04", name: "Integrate", desc: "Incorporate healing disciplines into personal sadhana and daily life." },
+                    { step: "05", name: "Grow", desc: "Attain certification, expand your healing practice, and serve humanity." },
+                  ].map((item, idx) => (
+                    <div key={item.step} className="flex flex-col items-center text-center relative group">
+                      {/* Step Number Badge */}
+                      <div className="size-12 rounded-full border-2 border-[#D49D44] bg-[#FFFFFF] text-[#7A1717] font-display text-base font-bold flex items-center justify-center shadow-md group-hover:bg-[#7A1717] group-hover:text-[#FFFDF8] group-hover:border-[#7A1717] transition-all duration-300 mb-3">
+                        {item.step}
+                      </div>
+
+                      <h4 className="font-display text-lg text-[#2B1208] font-bold">
+                        {item.name}
+                      </h4>
+                      <p className="mt-1.5 text-xs text-[#4B301B] font-sans leading-relaxed">
+                        {item.desc}
+                      </p>
+
+                      {/* Horizontal Connector arrow (desktop only) */}
+                      {idx < 4 && (
+                        <div className="hidden lg:block absolute top-6 -right-3 text-[#D49D44]/60 font-bold text-sm pointer-events-none">
+                          →
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* A PATH FOR EVERY SEEKER */}
+          <div className="mb-16">
+            <Reveal delay={100}>
+              <div className="text-center mb-8">
+                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
+                  Who Is This For?
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
+                  A Path For Every Seeker
+                </h3>
+              </div>
+            </Reveal>
+
+            <Reveal delay={150}>
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-4xl mx-auto">
+                {[
+                  "Spiritual Seekers",
+                  "Energy Practitioners",
+                  "Wellness & Yoga Teachers",
+                  "Holistic Healers",
+                  "Life Coaches & Counselors",
+                  "Ayurvedic Therapists",
+                  "Mind-Body Enthusiasts",
+                  "Caregivers & Families",
+                ].map((seeker) => (
+                  <div
+                    key={seeker}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#A9691C]/25 bg-[#FFFFFF] px-5 py-2.5 text-xs sm:text-sm font-display text-[#2B1208] shadow-sm hover:border-[#D49D44] hover:bg-[#FFF8E8] hover:text-[#7A1717] transition-all duration-200 cursor-default"
+                  >
+                    <span className="size-1.5 rounded-full bg-[#D49D44]" />
+                    <span>{seeker}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          {/* YOUR LEARNING JOURNEY BEGINS HERE (Final CTA Box) */}
+          <Reveal delay={120}>
+            <div className="rounded-3xl border border-[#A9691C]/30 bg-gradient-to-br from-[#FFF8E8] via-[#FFFFFF] to-[#FFF8E8] p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-xl relative overflow-hidden">
+              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold mb-3">
+                <TempleDiya className="h-4 w-4 text-[#7A1717]" />
+                <span>Admissions & Inquiries</span>
+              </div>
+
+              <h3 className="font-display text-2xl sm:text-4xl text-[#2B1208] font-normal">
+                Your Learning Journey Begins Here
+              </h3>
+
+              <p className="mt-4 max-w-xl mx-auto text-sm text-[#4B301B] font-sans leading-relaxed">
+                Connect with our academic counseling team to explore upcoming cohort schedules, syllabus details, and admission requirements.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => handleOpenConsultation("Academy Admissions & Program Inquiry")}
+                  className="btn-red-luxury inline-flex items-center gap-2.5 rounded-md px-9 py-4 text-xs font-bold uppercase tracking-[0.2em] cursor-pointer shadow-lg hover:scale-105 transition-transform"
+                >
+                  <GraduationCap className="h-4 w-4" />
+                  <span>Enquire Now</span>
+                </button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 09. CELEBRATIONS */}
       <section id="celebrations" className="py-16 sm:py-20 bg-[#FFF8E8] border-b border-[#A9691C]/20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeaderCenter
@@ -856,7 +1325,259 @@ export default function IndexPage() {
         </div>
       </section>
 
-      {/* 10. SEVA */}
+      {/* 10. RADHE KRISHNA SPIRITUAL STORE (SINGLE STORE SHOWCASE) */}
+      <section id="store" className="py-16 sm:py-24 bg-[#FFF8E8] border-b border-[#A9691C]/20 relative">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <SectionHeaderCenter
+            title="Radhe Krishna Spiritual Store"
+            subtitle="Visit our on-site spiritual store at Radhe Krishna Tapovan — a peaceful sanctuary filled with consecrated artifacts, pure puja essentials, and handcrafted devotional treasures."
+          />
+
+          {/* Master Single Store Showcase Card */}
+          <div className="mt-8 lg:mt-12 rounded-3xl border border-[#A9691C]/25 bg-[#FFFFFF] shadow-xl overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Left Column: Interactive Store Multi-Angle Photo Studio */}
+              <div className="lg:col-span-7 p-5 sm:p-7 md:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#A9691C]/15 bg-[#FFFDF8]">
+                <div>
+                  {/* Category Pill & Store Status */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-[#D49D44]/50 bg-[#FFF8E8] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#7A1717]">
+                      <span className="size-2 rounded-full bg-[#138808] animate-pulse" />
+                      <span>On-Site Ashram Store</span>
+                    </div>
+                    <span className="text-[11px] font-sans font-semibold text-[#4B301B] bg-[#FFF8E8] px-3 py-1 rounded-full border border-[#A9691C]/15">
+                      Photo {activeStorePhoto + 1} of {storeImages.length || 3}
+                    </span>
+                  </div>
+
+                  {/* Primary Featured Store Photo Viewer */}
+                  <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#A9691C]/20 bg-[#2B1208]/5 shadow-inner group">
+                    {storeImages[activeStorePhoto] && (
+                      <img
+                        src={storeImages[activeStorePhoto]}
+                        alt={storeItems[activeStorePhoto]?.title || "Radhe Krishna Spiritual Store"}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
+
+                    {/* Gradient Overlay for bottom caption & zoom button */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B1208]/85 via-transparent to-transparent flex flex-col justify-between p-4 sm:p-5">
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => setStoreModalIdx(activeStorePhoto)}
+                          className="rounded-full bg-[#FFFDF8]/90 p-2.5 text-[#2B1208] hover:text-[#7A1717] hover:bg-[#FFFDF8] transition-all shadow-md cursor-pointer"
+                          title="Expand Fullscreen"
+                        >
+                          <Maximize2 className="h-4 w-4" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-end justify-between gap-4">
+                        <div>
+                          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#D49D44] block">
+                            {storeItems[activeStorePhoto]?.subtitle || "Store Angle"}
+                          </span>
+                          <h4 className="font-display text-base sm:text-lg text-[#FFFDF8] font-medium leading-snug">
+                            {storeItems[activeStorePhoto]?.title}
+                          </h4>
+                        </div>
+
+                        {/* Navigation Arrows for Main Photo */}
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveStorePhoto(
+                                (activeStorePhoto - 1 + storeImages.length) % storeImages.length
+                              )
+                            }
+                            className="size-8 rounded-full bg-[#FFF8E8]/90 text-[#2B1208] flex items-center justify-center hover:bg-[#D49D44] hover:text-[#2B1208] transition cursor-pointer shadow"
+                            aria-label="Previous photo"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActiveStorePhoto((activeStorePhoto + 1) % storeImages.length)
+                            }
+                            className="size-8 rounded-full bg-[#FFF8E8]/90 text-[#2B1208] flex items-center justify-center hover:bg-[#D49D44] hover:text-[#2B1208] transition cursor-pointer shadow"
+                            aria-label="Next photo"
+                          >
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 3 Interactive Thumbnail Switches */}
+                <div className="mt-5">
+                  <div className="text-[11px] font-sans font-semibold uppercase tracking-wider text-[#7A1717] mb-2.5 flex items-center gap-1.5">
+                    <TempleDiya className="h-3.5 w-3.5 text-[#D49D44]" />
+                    <span>Explore Store Views (Click to Preview)</span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                    {storeImages.map((img, idx) => {
+                      const isActive = activeStorePhoto === idx;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setActiveStorePhoto(idx)}
+                          className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer text-left ${
+                            isActive
+                              ? "border-[#D49D44] ring-2 ring-[#D49D44]/40 scale-[1.02] shadow-md"
+                              : "border-[#A9691C]/20 opacity-70 hover:opacity-100 hover:border-[#D49D44]/70"
+                          }`}
+                        >
+                          <img
+                            src={img}
+                            alt={`Store angle ${idx + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#2B1208]/70 via-transparent to-transparent flex items-end p-2">
+                            <span className="text-[10px] font-display text-[#FFFDF8] font-medium leading-tight line-clamp-1">
+                              View {idx + 1}
+                            </span>
+                          </div>
+                          {isActive && (
+                            <div className="absolute top-1.5 right-1.5 size-2 rounded-full bg-[#D49D44] ring-2 ring-white" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Single Store Editorial Information & Features */}
+              <div className="lg:col-span-5 p-6 sm:p-8 md:p-10 flex flex-col justify-between bg-[#FFFFFF]">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.24em] text-[#D49D44] font-semibold mb-2">
+                    <Crown className="h-3.5 w-3.5 text-[#7A1717]" />
+                    <span>Sacred Sanctuary Store</span>
+                  </div>
+
+                  <h3 className="font-display text-2xl sm:text-3xl text-[#2B1208] font-normal leading-tight">
+                    Devotional Offerings & Sacred Artifacts
+                  </h3>
+
+                  <div className="gold-line mt-3 mb-5 w-24" />
+
+                  <p className="font-sans text-sm sm:text-base text-[#4B301B] leading-relaxed">
+                    Step inside our physical devotional store located directly inside the quiet and spiritual atmosphere of Radhe Krishna Tapovan. The store is thoughtfully organized with sacred artifacts, consecrated deities, authentic Tulsi malas, and aromatic pooja essentials to enrich your spiritual journey at home.
+                  </p>
+
+                  {/* What you will find inside the store */}
+                  <div className="mt-6">
+                    <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-[#7A1717] mb-3">
+                      Available Inside The Store
+                    </h4>
+
+                    <div className="grid grid-cols-2 gap-2.5 font-sans text-xs text-[#2B1208]">
+                      <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FFF8E8]/70 border border-[#D49D44]/30">
+                        <Flower2 className="h-4 w-4 text-[#7A1717] shrink-0" />
+                        <span className="font-medium">Idols & Vigrahas</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FFF8E8]/70 border border-[#D49D44]/30">
+                        <Flame className="h-4 w-4 text-[#7A1717] shrink-0" />
+                        <span className="font-medium">Tulsi & Rudraksha</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FFF8E8]/70 border border-[#D49D44]/30">
+                        <BookOpen className="h-4 w-4 text-[#7A1717] shrink-0" />
+                        <span className="font-medium">Vedic Books</span>
+                      </div>
+                      <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#FFF8E8]/70 border border-[#D49D44]/30">
+                        <Gift className="h-4 w-4 text-[#7A1717] shrink-0" />
+                        <span className="font-medium">Devotional Gifts</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Store Key Highlights */}
+                  <div className="mt-6 pt-5 border-t border-[#A9691C]/15 space-y-2.5 text-xs text-[#4B301B] font-sans">
+                    <div className="flex items-start gap-2.5">
+                      <ShieldCheck className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
+                      <span><strong>100% Consecrated:</strong> Every article is blessed during the daily temple aratis.</span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <Clock className="h-4 w-4 text-[#7A1717] shrink-0 mt-0.5" />
+                      <span><strong>Open to Visitors:</strong> Accessible daily during morning and evening ashram hours.</span>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <HandHeart className="h-4 w-4 text-[#D49D44] shrink-0 mt-0.5" />
+                      <span><strong>Sevak Assistance:</strong> Dedicated devotees on-site to help you select items.</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Store Action CTA Buttons */}
+                <div className="mt-8 pt-6 border-t border-[#A9691C]/20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenConsultation("Spiritual Store Visit & Inquiries")}
+                    className="btn-red-luxury flex-1 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md text-center"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    <span>Inquire / Plan Visit</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setStoreModalIdx(activeStorePhoto)}
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 cursor-pointer text-center"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    <span>View All Photos</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Store Trust Strip */}
+          <Reveal delay={120}>
+            <div className="mt-10 rounded-2xl border border-[#D49D44]/30 bg-[#FFFDF8] p-6 sm:p-8 shadow-sm">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div className="flex flex-col items-center">
+                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                  <span className="font-display text-sm font-semibold text-[#2B1208]">Sanctified Space</span>
+                  <span className="text-[11px] text-[#4B301B] mt-0.5">Located inside Tapovan</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
+                    <HandHeart className="h-5 w-5" />
+                  </div>
+                  <span className="font-display text-sm font-semibold text-[#2B1208]">Handpicked Items</span>
+                  <span className="text-[11px] text-[#4B301B] mt-0.5">Vetted for spiritual authenticity</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
+                    <Flame className="h-5 w-5" />
+                  </div>
+                  <span className="font-display text-sm font-semibold text-[#2B1208]">Arati Blessed</span>
+                  <span className="text-[11px] text-[#4B301B] mt-0.5">Infused with holy mantras</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
+                    <Gift className="h-5 w-5" />
+                  </div>
+                  <span className="font-display text-sm font-semibold text-[#2B1208]">Pilgrim Souvenirs</span>
+                  <span className="text-[11px] text-[#4B301B] mt-0.5">Carry blessings home</span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 11. SEVA */}
       <section id="seva" className="py-16 sm:py-20 bg-[#FFF8E8] border-b border-[#A9691C]/20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeaderCenter
@@ -1559,6 +2280,7 @@ export default function IndexPage() {
                 <li><a href="#about" className="hover:text-gold transition">Our Tapovan</a></li>
                 <li><a href="#offerings" className="hover:text-gold transition">Experience</a></li>
                 <li><a href="#programs" className="hover:text-gold transition">Spiritual Journeys</a></li>
+                <li><a href="#academy" className="hover:text-gold transition">Academy</a></li>
                 <li><a href="#celebrations" className="hover:text-gold transition">Celebrations</a></li>
                 <li><a href="#seva" className="hover:text-gold transition">Seva</a></li>
                 <li><a href="#store" className="hover:text-gold transition">Store</a></li>
@@ -1635,6 +2357,12 @@ export default function IndexPage() {
         currentIndex={productModalIdx}
         onClose={() => setProductModalIdx(null)}
         onSelectIndex={(idx) => setProductModalIdx(idx)}
+      />
+      <GalleryModal
+        items={storeItems}
+        currentIndex={storeModalIdx}
+        onClose={() => setStoreModalIdx(null)}
+        onSelectIndex={(idx) => setStoreModalIdx(idx)}
       />
     </div>
   );
