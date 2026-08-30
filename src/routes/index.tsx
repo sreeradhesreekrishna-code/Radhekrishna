@@ -28,6 +28,8 @@ import { LegalDialog } from "@/components/LegalDialog";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { SacredParticles } from "@/components/SacredParticles";
 import { GalleryModal } from "@/components/GalleryModal";
+import { CourseModal, AcademyCourse } from "@/components/CourseModal";
+import { getWhatsAppUrl, getSectionWhatsAppUrl, RADHE_KRISHNA_MAPS_URL, RADHE_KRISHNA_WHATSAPP_PHONE } from "@/utils/whatsapp";
 import {
   Heart,
   Sun,
@@ -51,8 +53,7 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
-  Star,
-  Quote,
+Quote,
   ArrowUpRight,
   ShieldCheck,
   Flower2,
@@ -65,8 +66,7 @@ import {
   Clock,
   Home,
   Send,
-  Sparkles,
-  Gem,
+Gem,
   Award,
 } from "lucide-react";
 
@@ -304,14 +304,270 @@ function Navigation({ onOpenConsultation }: { onOpenConsultation: (program?: str
 
 
 
+
+
+
 /* -------- Main Index Page Component -------- */
 export default function IndexPage() {
+  const academyCourses: AcademyCourse[] = [
+    {
+      id: "vedic-astrology",
+      title: "Vedic Astrology",
+      sanskritName: "Jyotish Shastra",
+      tagline: "Understand your karma. Align your destiny. Live with purpose.",
+      duration: "6 Months",
+      mode: "Offline & Online",
+      accent: "gold",
+      badge: "Vedic Science",
+      description:
+        "Vedic Astrology is the ancient science of stars that explores the influence of planets on our lives and guides us toward clarity, purpose and spiritual growth.",
+      modules: [
+        "Fundamentals of Astrology",
+        "Grahas & Rashis",
+        "Birth Chart Analysis",
+        "Dasha & Transit",
+        "Predictive Techniques",
+        "Remedial Measures",
+      ],
+      benefits: [
+        "Understand your karma and align with your true destiny",
+        "Master birth chart decoding, dasha cycles and planetary transits",
+        "Learn traditional astrological remedies, gems and mantras",
+        "Receive recognized professional diploma certification",
+      ],
+      eligibility: "Open to spiritual seekers, Vedic students, and beginners looking for cosmic clarity and guidance.",
+      certification: "Professional Diploma in Vedic Astrology certified by Radhe Krishna Tapovan Academy.",
+    },
+    {
+      id: "sound-healing",
+      title: "Sound Healing",
+      sanskritName: "Nada Chikitsa",
+      tagline: "Heal with the power of vibrations. Restore balance. Elevate consciousness.",
+      duration: "3 Months",
+      mode: "Offline & Online",
+      accent: "purple",
+      badge: "Vibrational Science",
+      description:
+        "Explore the ancient practice of sound, frequencies and healing instruments to support relaxation, balance and holistic wellbeing.",
+      modules: [
+        "Principles of Sound & Vibration",
+        "Chakras & Sound Frequencies",
+        "Tibetan Singing Bowls",
+        "Mantras & Bija Sounds",
+        "Sound Therapy Techniques",
+        "Gong & Tuning Fork Healing",
+        "Voice Healing & Toning",
+        "Practical Healing Sessions",
+      ],
+      benefits: [
+        "Conduct 1-on-1 and group sound baths with Tibetan bowls & gongs",
+        "Harmonize chakras and energy bodies through resonant frequencies",
+        "Master sacred mantras, bija sounds, and voice healing toning",
+        "Certified credential to practice as a professional Sound Healer",
+      ],
+      eligibility: "Open to yoga teachers, meditation practitioners, therapists, and all wellness enthusiasts.",
+      certification: "Professional Diploma in Sound Healing & Vibrational Therapy.",
+    },
+    {
+      id: "vedic-vastu",
+      title: "Vedic Vastu Shastra",
+      sanskritName: "Sthapatya Veda",
+      tagline: "Harmonize Energy. Enhance Living. Create Prosperity.",
+      duration: "4 Months",
+      mode: "Offline & Online",
+      accent: "amber",
+      badge: "Spatial Architecture",
+      description:
+        "Explore the traditional principles of Vastu Shastra and their application to homes, workplaces and living environments.",
+      modules: [
+        "Fundamentals of Vastu Shastra",
+        "Vastu Purusha Mandala",
+        "Directions, Elements & Energy Flow",
+        "Land Selection & Plot Vastu",
+        "Home Vastu & Room Placement",
+        "Office, Shop & Factory Vastu",
+        "Colors, Pyramids & Remedies",
+        "Vastu Analysis Techniques",
+        "Karmic Vastu & Energy Healing",
+        "Practical Case Studies",
+      ],
+      benefits: [
+        "Optimize residential, office, shop, and industrial spaces",
+        "Implement non-demolition remedies using pyramids, colors, and metals",
+        "Analyze land selection, plot geometry, and directional energy flows",
+        "Professional certification to offer comprehensive Vastu consultations",
+      ],
+      eligibility: "Ideal for architects, interior designers, homeowners, builders, and Vastu seekers.",
+      certification: "Professional Diploma in Vedic Vastu Shastra.",
+    },
+    {
+      id: "vedic-numerology",
+      title: "Vedic Numerology",
+      sanskritName: "Sankhya Shastra",
+      tagline: "Decode Numbers. Discover Destiny. Design a Meaningful Life.",
+      duration: "6 Months",
+      mode: "Offline & Online",
+      accent: "gold",
+      badge: "Cosmic Numbers",
+      description:
+        "Explore the traditional study of numbers, their vibrations and their relationship with life patterns, choices and personal growth.",
+      modules: [
+        "Basics of Numerology",
+        "Numbers & Their Vibrations",
+        "Name Correction Techniques",
+        "Birth Date & Life Path Analysis",
+        "Destiny Number & Life Purpose",
+        "Pinnacle Cycles & Challenges",
+        "Compatibility & Relationships",
+        "Business & Name Numerology",
+        "Advanced Prediction Methods",
+        "Practical Case Studies",
+      ],
+      benefits: [
+        "Decode birth dates, destiny numbers, and life purpose cycles",
+        "Master business and personal name correction techniques",
+        "Analyze compatibility for relationships and partnerships",
+        "Launch an independent consulting practice as a certified Numerologist",
+      ],
+      eligibility: "Open to life coaches, counselors, personal growth seekers, and enthusiasts of numbers.",
+      certification: "Professional Diploma in Vedic Numerology.",
+    },
+    {
+      id: "kapaladhira-shastra",
+      title: "Kapaladhira Shastra",
+      sanskritName: "Samudrika Shastra",
+      tagline: "Awaken Insight. Explore Ancient Wisdom. Transform Your Journey.",
+      duration: "3–6 Months",
+      mode: "Offline & Online",
+      accent: "red",
+      badge: "Karmic Wisdom",
+      description:
+        "Explore traditional concepts related to karmic patterns, ancestral influences, spiritual practices, energy and personal transformation.",
+      modules: [
+        "Introduction to Kapaladhira Shastra",
+        "Anatomy & Symbolism of the Skull",
+        "Karma, Manas & Ancestral Imprints",
+        "Past Life Analysis Techniques",
+        "Karmic Cleansing & Remedies",
+        "Rituals for Protection & Blessings",
+        "Case Studies & Practical Sessions",
+        "Healing & Transformation Practices",
+      ],
+      benefits: [
+        "Understand karmic imprints, mental tendencies (Manas), and ancestral roots",
+        "Master past life analysis techniques and karmic cleansing remedies",
+        "Learn rituals for spiritual protection, inner alignment, and blessings",
+        "Specialized diploma recognition in Kapaladhira Shastra",
+      ],
+      eligibility: "Recommended for counselors, spiritual seekers, energy healers, and Vedic researchers.",
+      certification: "Professional Diploma in Kapaladhira Shastra.",
+    },
+    {
+      id: "reiki-healing",
+      title: "Reiki Healing",
+      sanskritName: "Universal Life Energy",
+      tagline: "Heal Yourself. Heal the World.",
+      duration: "3 Months",
+      mode: "Offline & Online",
+      accent: "green",
+      badge: "Spiritual Energy",
+      description:
+        "Explore Reiki as an energy-based spiritual practice through principles, energy centres, symbols, meditation and guided healing practices.",
+      modules: [
+        "Introduction to Reiki — History, Principles & Origin",
+        "Reiki Energy & How It Works",
+        "Chakras & Energy Centers",
+        "Self-Healing Techniques",
+        "Distance & Group Healing",
+        "Reiki Symbols, Mantras & Their Uses",
+        "Emotional Healing & Energy Clearing",
+        "Practical Healing on Self & Others",
+        "Reiki Ethics & Professional Practice",
+      ],
+      benefits: [
+        "Channel universal healing energy for physical and emotional wellbeing",
+        "Master Reiki symbols, distant transmission, and space clearing",
+        "Cleanse energy centers, release emotional blocks, and elevate vitality",
+        "Attain Master Practitioner certification to guide and heal others",
+      ],
+      eligibility: "Open to anyone with an open heart and desire for healing and holistic health.",
+      certification: "Professional Master Practitioner Diploma in Reiki Healing.",
+    },
+    {
+      id: "pranic-healing",
+      title: "Pranic Healing",
+      sanskritName: "Prana Vidya Chikitsa",
+      tagline: "Heal Energy. Heal Life. Heal the World.",
+      duration: "3–4 Months",
+      mode: "Offline & Online",
+      accent: "amber",
+      badge: "Prana Science",
+      description:
+        "Explore Prana, the human energy system and traditional energy-healing practices for cleansing, energizing and balancing.",
+      modules: [
+        "Introduction to Pranic Healing",
+        "Understanding Prana & Energy",
+        "Human Energy System",
+        "Chakras & Their Functions",
+        "Energy Cleansing Techniques",
+        "Scanning & Energizing",
+        "Distance Healing",
+        "Self-Healing Techniques",
+        "Advanced Healing Protocols",
+        "Pranic Psychotherapy Basics",
+        "Ethics & Professional Practice",
+      ],
+      benefits: [
+        "Learn non-touch bioplasmic scanning, cleansing, and energizing",
+        "Restore balance to all major chakras and subtle energy bodies",
+        "Apply distance healing and advanced self-healing protocols",
+        "Professional certification to establish a certified Pranic Healing practice",
+      ],
+      eligibility: "Open to all seekers, therapists, medical and wellness professionals, and caregivers.",
+      certification: "Professional Diploma in Pranic Energy Healing.",
+    },
+    {
+      id: "crystal-healing",
+      title: "Crystal Healing",
+      sanskritName: "Ratna & Sphatik Chikitsa",
+      tagline: "Heal Yourself. Harmonize Your Space.",
+      duration: "3 Months",
+      mode: "Offline & Online",
+      accent: "purple",
+      badge: "Mineral Frequencies",
+      description:
+        "Explore crystals, their traditional properties and practical applications for meditation, energy practices and holistic wellbeing.",
+      modules: [
+        "Introduction to Crystal Healing",
+        "Types, Origins & Properties of Crystals",
+        "Chakras & Crystal Correspondences",
+        "How Crystals Work",
+        "Emotional & Physical Healing with Crystals",
+        "Crystals for Love, Wealth, Protection, Health & Success",
+        "Crystal Grids & Layouts",
+        "Cleansing, Charging & Programming Crystals",
+        "Crystal Healing for Home & Business",
+        "How to Start Your Own Crystal Healing Practice",
+        "Ethics & Professional Guidance",
+      ],
+      benefits: [
+        "Master crystal correspondences for health, protection, love, and wealth",
+        "Construct potent sacred geometry grids for homes and workplaces",
+        "Learn cleansing, charging, programming, and body layout protocols",
+        "Gain professional certification to launch your crystal healing practice",
+      ],
+      eligibility: "Open to all spiritual seekers, crystal enthusiasts, and holistic wellness practitioners.",
+      certification: "Professional Diploma in Sacred Crystal Healing.",
+    },
+  ];
+
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<string | undefined>();
   const [legalType, setLegalType] = useState<"privacy" | "terms" | "refund" | null>(null);
   const [galleryModalIdx, setGalleryModalIdx] = useState<number | null>(null);
   const [productModalIdx, setProductModalIdx] = useState<number | null>(null);
   const [storeModalIdx, setStoreModalIdx] = useState<number | null>(null);
+  const [selectedAcademyCourse, setSelectedAcademyCourse] = useState<AcademyCourse | null>(null);
   const [activeStorePhoto, setActiveStorePhoto] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -422,12 +678,22 @@ export default function IndexPage() {
             <Reveal delay={250}>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
-                  onClick={() => handleOpenConsultation("Begin Your Journey")}
-                  className="btn-red-luxury inline-flex items-center gap-2.5 rounded-md px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer"
+                  onClick={() => handleOpenConsultation("Spiritual Journeys & Tapovan Experience")}
+                  className="btn-red-luxury inline-flex items-center gap-2.5 rounded-md px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer shadow-md hover:scale-105 transition-transform"
                 >
                   <span>Begin Your Journey</span>
                   <ChevronRight className="h-4 w-4 text-[#FFFDF8]" />
                 </button>
+
+                <a
+                  href={RADHE_KRISHNA_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-7 py-4 text-xs font-bold uppercase tracking-[0.18em] text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 shadow-xs"
+                >
+                  <MapPin className="h-4 w-4 text-[#7A1717]" />
+                  <span>Visit / Get Directions</span>
+                </a>
               </div>
             </Reveal>
           </div>
@@ -695,12 +961,15 @@ export default function IndexPage() {
           </div>
 
           <div className="text-center">
-            <button
-              onClick={() => handleOpenConsultation("Experience a Day at the Tapovan")}
-              className="rounded-md bg-[#D49D44] hover:bg-[#A9691C] px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-[#2B1208] transition cursor-pointer shadow-sm"
+            <a
+              href={getWhatsAppUrl("Registration for: Experience a Day at the Tapovan", "Prayer, Meditation, Satsang, Seva")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md bg-[#D49D44] hover:bg-[#A9691C] px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-[#2B1208] transition shadow-md hover:scale-105"
             >
-              Experience a Day at the Tapovan
-            </button>
+              <MessageCircle className="h-4 w-4" />
+              <span>Experience a Day at the Tapovan</span>
+            </a>
           </div>
         </div>
       </section>
@@ -769,266 +1038,169 @@ export default function IndexPage() {
       </section>
 
       {/* 08. ACADEMY */}
-      <section id="academy" className="py-16 sm:py-24 bg-[#FFFDF8] border-b border-[#A9691C]/20 relative overflow-hidden">
-        {/* Subtle decorative background glow */}
-        <div className="pointer-events-none absolute -left-32 top-1/3 size-[420px] rounded-full bg-[#D49D44]/10 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-1/4 size-[420px] rounded-full bg-[#7A1717]/5 blur-3xl" />
+      <section id="academy" className="py-16 sm:py-28 bg-[#FFFDF8] border-b border-[#A9691C]/20 relative overflow-hidden">
+        {/* Subtle decorative background ambient glows */}
+        <div className="pointer-events-none absolute -left-40 top-1/4 size-[520px] rounded-full bg-[#D49D44]/8 blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 bottom-1/4 size-[520px] rounded-full bg-[#7A1717]/5 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
-          {/* Header Block */}
+          {/* Section Header */}
           <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D49D44]/40 bg-[#FFF8E8] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.28em] text-[#7A1717] mb-4 shadow-sm">
                 <TempleDiya className="h-4 w-4 text-[#7A1717]" />
                 <span>ACADEMY</span>
                 <TempleDiya className="h-4 w-4 text-[#7A1717]" />
               </div>
+
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#2B1208] font-normal tracking-tight">
                 Ancient Wisdom.{" "}
                 <span className="text-[#7A1717] block sm:inline">Practical Learning.</span>
               </h2>
+
               <div className="gold-line mt-4 mx-auto w-32" />
+
               <p className="mt-4 text-sm sm:text-base text-[#4B301B] font-sans leading-relaxed">
-                Explore the teachings and practices of sacred energy sciences, mineral frequencies, and holistic healing traditions — systematically structured for certified mastery and inner transformation.
+                Explore professional diploma programs in Vedic sciences and healing arts, designed to bring traditional knowledge into practical learning and personal transformation.
               </p>
             </div>
           </Reveal>
 
-          {/* EXPLORE OUR PROGRAMS */}
-          <div className="mb-16">
+          {/* COURSE GRID: 8 Professional Diploma Courses */}
+          <div id="academy-courses" className="mb-20 sm:mb-28">
             <Reveal delay={80}>
-              <div className="text-center mb-8">
-                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
-                  Certified Masterclasses
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
-                  Explore Our Programs
-                </h3>
+              <div className="text-center mb-10 sm:mb-12">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D49D44]/35 bg-[#FFF8E8] px-5 py-2 shadow-xs hover:border-[#D49D44]/60 transition-colors">
+                  <TempleDiya className="h-3.5 w-3.5 text-[#D49D44]" />
+                  <span className="text-xs sm:text-[13px] font-display font-medium uppercase tracking-[0.22em] text-[#A9691C]">
+                    Explore Our 8 Accredited Courses
+                  </span>
+                  <TempleDiya className="h-3.5 w-3.5 text-[#D49D44]" />
+                </div>
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              {/* Program 1: PRANIC HEALING */}
-              <Reveal delay={120}>
-                <div className="group rounded-3xl border border-[#A9691C]/25 bg-[#FFFFFF] p-7 sm:p-9 shadow-md hover:border-[#D49D44] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden">
-                  {/* Subtle top color bar */}
-                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#D49D44] via-[#7A1717] to-[#D49D44]" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              {academyCourses.map((c, idx) => {
+                const accentBorder = {
+                  gold: "border-[#D49D44]/45 hover:border-[#D49D44]",
+                  purple: "border-purple-300 hover:border-purple-500",
+                  red: "border-red-300 hover:border-[#7A1717]",
+                  green: "border-emerald-300 hover:border-emerald-600",
+                  amber: "border-amber-300 hover:border-amber-600",
+                }[c.accent];
 
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D49D44]/30 bg-[#FFF8E8] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7A1717]">
-                        <Zap className="h-3.5 w-3.5 text-[#D49D44]" />
-                        <span>Energy Science</span>
-                      </span>
-                      <span className="text-xs font-semibold text-[#4B301B] font-sans">
-                        Cohort Certification
-                      </span>
-                    </div>
+                const accentBg = {
+                  gold: "bg-gradient-to-b from-[#FFFDF5] via-[#FFF8E8] to-[#FFF2D0]/60",
+                  purple: "bg-gradient-to-b from-[#FAF5FF] via-[#F3E8FF]/70 to-[#EDE9FE]/90",
+                  red: "bg-gradient-to-b from-[#FFF1F2] via-[#FFE4E6]/70 to-[#FECDD3]/60",
+                  green: "bg-gradient-to-b from-[#F0FDF4] via-[#DCFCE7]/70 to-[#BBF7D0]/50",
+                  amber: "bg-gradient-to-b from-[#FFFBEB] via-[#FEF3C7]/70 to-[#FDE68A]/50",
+                }[c.accent];
 
-                    <h4 className="font-display text-2xl sm:text-3xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition">
-                      PRANIC HEALING
-                    </h4>
+                const accentBadge = {
+                  gold: "bg-[#FFFFFF]/90 text-[#7A1717] border-[#D49D44]/40 shadow-xs",
+                  purple: "bg-[#FFFFFF]/90 text-purple-950 border-purple-200 shadow-xs",
+                  red: "bg-[#FFFFFF]/90 text-[#7A1717] border-red-200 shadow-xs",
+                  green: "bg-[#FFFFFF]/90 text-emerald-950 border-emerald-200 shadow-xs",
+                  amber: "bg-[#FFFFFF]/90 text-amber-950 border-amber-200 shadow-xs",
+                }[c.accent];
 
-                    <p className="mt-3 text-xs sm:text-sm text-[#4B301B] leading-relaxed font-sans">
-                      Learn the systematic art and science of utilizing subtle life-force energy (Prana) to cleanse, balance, and rejuvenate the human energy body and alleviate physical and emotional imbalances.
-                    </p>
+                const accentHairline = {
+                  gold: "via-[#D49D44]",
+                  purple: "via-purple-500",
+                  red: "via-[#7A1717]",
+                  green: "via-emerald-500",
+                  amber: "via-amber-500",
+                }[c.accent];
 
-                    {/* Meta info: Duration & Price */}
-                    <div className="mt-6 p-4 rounded-2xl border border-[#D49D44]/30 bg-[#FFF8E8]/70 flex items-center justify-between gap-4">
-                      <div>
-                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold flex items-center gap-1">
-                          <Clock className="h-3 w-3 text-[#7A1717]" />
-                          <span>Duration</span>
-                        </div>
-                        <div className="font-display text-base sm:text-lg font-bold text-[#2B1208] mt-0.5">
-                          3 Months
-                        </div>
-                      </div>
-                      <div className="h-8 w-px bg-[#A9691C]/20" />
-                      <div className="text-right">
-                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold">
-                          Energy Exchange
-                        </div>
-                        <div className="font-display text-xl sm:text-2xl font-extrabold text-[#7A1717] mt-0.5">
-                          ₹30,000
-                        </div>
-                      </div>
-                    </div>
+                const accentCta = {
+                  gold: "border-[#D49D44]/50 bg-[#FFFFFF]/95 text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717]",
+                  purple: "border-purple-300 bg-[#FFFFFF]/95 text-purple-950 hover:bg-purple-900 hover:text-purple-50 hover:border-purple-900",
+                  red: "border-red-300 bg-[#FFFFFF]/95 text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717]",
+                  green: "border-emerald-300 bg-[#FFFFFF]/95 text-emerald-950 hover:bg-emerald-900 hover:text-emerald-50 hover:border-emerald-900",
+                  amber: "border-amber-300 bg-[#FFFFFF]/95 text-amber-950 hover:bg-amber-900 hover:text-amber-50 hover:border-amber-900",
+                }[c.accent];
 
-                    {/* Modules Checklist */}
-                    <ul className="mt-6 space-y-2.5 text-xs text-[#4B301B] font-sans border-t border-[#A9691C]/15 pt-5">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Aura scanning, 11 primary chakra diagnosis & energy anatomy</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Sweeping protocols to expel diseased & congested energies</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Distant healing, self-healing & energetic protection shields</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Supervised clinical practice sessions & certified credentials</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="mt-8 pt-5 border-t border-[#A9691C]/15">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenConsultation("Academy Program: Pranic Healing (3 Months - ₹30,000)")}
-                      className="w-full btn-red-luxury inline-flex items-center justify-center gap-2 rounded-md py-3.5 text-xs font-bold uppercase tracking-[0.16em] cursor-pointer shadow-md group/btn"
-                    >
-                      <span>Explore Program & Enroll</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
-                    </button>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Program 2: CRYSTAL HEALING */}
-              <Reveal delay={200}>
-                <div className="group rounded-3xl border border-[#A9691C]/25 bg-[#FFFFFF] p-7 sm:p-9 shadow-md hover:border-[#D49D44] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden">
-                  {/* Subtle top color bar */}
-                  <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#7A1717] via-[#D49D44] to-[#7A1717]" />
-
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D49D44]/30 bg-[#FFF8E8] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#7A1717]">
-                        <Gem className="h-3.5 w-3.5 text-[#D49D44]" />
-                        <span>Gemstone Science</span>
-                      </span>
-                      <span className="text-xs font-semibold text-[#4B301B] font-sans">
-                        Cohort Certification
-                      </span>
-                    </div>
-
-                    <h4 className="font-display text-2xl sm:text-3xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition">
-                      CRYSTAL HEALING
-                    </h4>
-
-                    <p className="mt-3 text-xs sm:text-sm text-[#4B301B] leading-relaxed font-sans">
-                      Harness the crystalline frequencies of the earth. Learn how minerals, sacred geometries, and gemstone vibrations can be tuned to clear mental blocks, balance chakras, and manifest harmony.
-                    </p>
-
-                    {/* Meta info: Duration & Price */}
-                    <div className="mt-6 p-4 rounded-2xl border border-[#D49D44]/30 bg-[#FFF8E8]/70 flex items-center justify-between gap-4">
-                      <div>
-                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold flex items-center gap-1">
-                          <Clock className="h-3 w-3 text-[#7A1717]" />
-                          <span>Duration</span>
-                        </div>
-                        <div className="font-display text-base sm:text-lg font-bold text-[#2B1208] mt-0.5">
-                          3 Months
-                        </div>
-                      </div>
-                      <div className="h-8 w-px bg-[#A9691C]/20" />
-                      <div className="text-right">
-                        <div className="text-[10px] uppercase tracking-wider text-[#4B301B] font-semibold">
-                          Energy Exchange
-                        </div>
-                        <div className="font-display text-xl sm:text-2xl font-extrabold text-[#7A1717] mt-0.5">
-                          ₹20,000
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Modules Checklist */}
-                    <ul className="mt-6 space-y-2.5 text-xs text-[#4B301B] font-sans border-t border-[#A9691C]/15 pt-5">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Crystal mineralogy, vibrational resonance & chakra pairing</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Cleansing, energizing & sacred programming of crystals</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Sacred geometry crystal grid layout design & space blessing</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-[#138808] shrink-0 mt-0.5" />
-                        <span>Starter healing crystal kit, layout diagrams & certification</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="mt-8 pt-5 border-t border-[#A9691C]/15">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenConsultation("Academy Program: Crystal Healing (3 Months - ₹20,000)")}
-                      className="w-full btn-red-luxury inline-flex items-center justify-center gap-2 rounded-md py-3.5 text-xs font-bold uppercase tracking-[0.16em] cursor-pointer shadow-md group/btn"
-                    >
-                      <span>Explore Program & Enroll</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
-                    </button>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* LEARN BEYOND THEORY (4 Pillars) */}
-          <div className="mb-16">
-            <Reveal delay={100}>
-              <div className="text-center mb-8">
-                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
-                  Our Pedagogical Foundation
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
-                  Learn Beyond Theory
-                </h3>
-              </div>
-            </Reveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  title: "Authentic",
-                  subtitle: "Vedic & Energy Lineage",
-                  desc: "Rooted in sacred, time-tested Vedic traditions and authentic energy sciences transmitted without compromise.",
-                  icon: Flower2,
-                },
-                {
-                  title: "Practical",
-                  subtitle: "Experiential Sessions",
-                  desc: "Hands-on scanning drills, live healing practice, and guided partner protocols from the very first module.",
-                  icon: Zap,
-                },
-                {
-                  title: "Guidance",
-                  subtitle: "1-on-1 Mentorship",
-                  desc: "Direct mentorship and doubt-clearing circles with experienced acharyas and seasoned master practitioners.",
-                  icon: Compass,
-                },
-                {
-                  title: "Community",
-                  subtitle: "Spiritual Sangha",
-                  desc: "Join a lifelong global sangha of healers, monthly practice circles, and collaborative service initiatives.",
-                  icon: Users,
-                },
-              ].map((pillar, idx) => {
-                const IconComp = pillar.icon;
                 return (
-                  <Reveal key={pillar.title} delay={idx * 70}>
-                    <div className="h-full rounded-2xl border border-[#A9691C]/20 bg-[#FFFFFF] p-6 text-center hover:border-[#D49D44] hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
+                  <Reveal key={c.id} delay={(idx % 2) * 80}>
+                    <div className={"group rounded-3xl border " + accentBorder + " " + accentBg + " p-7 sm:p-9 shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full relative overflow-hidden"}>
+                      {/* Top Hairline Accent */}
+                      <div className={"absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent " + accentHairline + " to-transparent opacity-80 group-hover:opacity-100 transition-opacity"} />
+
                       <div>
-                        <div className="size-12 mx-auto rounded-2xl bg-[#FFF8E8] border border-[#D49D44]/30 flex items-center justify-center text-[#7A1717] mb-4 group-hover:bg-[#7A1717] group-hover:text-[#FFF8E8] transition duration-300 shadow-sm">
-                          <IconComp className="h-6 w-6" />
+                        {/* Course Badge & Number */}
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span className={"inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider " + accentBadge}>
+                            {c.badge}
+                          </span>
+                          <span className="font-serif italic text-xs text-[#A9691C] font-semibold">
+                            #{String(idx + 1).padStart(2, "0")}
+                          </span>
                         </div>
-                        <h4 className="font-display text-xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition">
-                          {pillar.title}
+
+                        {/* Title & Tagline */}
+                        <h4 className="font-display text-xl sm:text-2xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition-colors leading-tight">
+                          {String(idx + 1).padStart(2, "0")}. {c.title}
                         </h4>
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-[#D49D44] mt-0.5">
-                          {pillar.subtitle}
-                        </div>
-                        <p className="mt-3 text-xs text-[#4B301B] font-sans leading-relaxed">
-                          {pillar.desc}
+
+                        <p className="mt-2 font-serif italic text-xs sm:text-sm text-[#7A1717] font-medium leading-relaxed">
+                          "{c.tagline}"
                         </p>
+
+                        {/* Full Description */}
+                        <p className="mt-3 text-xs text-[#4B301B] font-sans leading-relaxed">
+                          {c.description}
+                        </p>
+
+                        {/* What You Will Learn List */}
+                        <div className="mt-4 pt-3.5 border-t border-[#A9691C]/15">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#7A1717] mb-2.5 flex items-center gap-1.5">
+                            <span>What You Will Learn</span>
+                          </div>
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-[13px] text-[#2B1208]/90 font-sans">
+                            {c.modules.map((mod, mIdx) => (
+                              <li key={mIdx} className="flex items-start gap-2">
+                                <span className="size-1.5 rounded-full bg-[#D49D44] shrink-0 mt-1.5" />
+                                <span className="leading-snug">{mod}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Duration & Mode */}
+                        <div className="mt-5 pt-3.5 border-t border-[#A9691C]/15 space-y-1.5 text-xs font-sans text-[#4B301B]">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] text-[#4B301B]/80 font-medium">Duration:</span>
+                            <span className="font-semibold text-[#2B1208]">{c.duration}</span>
+                          </div>
+
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] text-[#4B301B]/80 font-medium">Mode:</span>
+                            <span className="font-semibold text-[#2B1208]">{c.mode}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Explore Course CTA */}
+                      <div className="mt-6 pt-4 border-t border-[#A9691C]/15 flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedAcademyCourse(c)}
+                          className={"flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer group/cta shadow-xs " + accentCta}
+                        >
+                          <span>Explore Details</span>
+                          <span className="transition-transform duration-300 group-hover/cta:translate-x-1">→</span>
+                        </button>
+                        <a
+                          href={getWhatsAppUrl("Academy Admission: " + c.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#7A1717] bg-[#7A1717] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FFFDF8] hover:bg-[#5C0F0F] transition shadow-xs"
+                        >
+                          <MessageCircle className="size-3.5" />
+                          <span>Enquire</span>
+                        </a>
                       </div>
                     </div>
                   </Reveal>
@@ -1037,123 +1209,45 @@ export default function IndexPage() {
             </div>
           </div>
 
-          {/* FROM KNOWLEDGE TO PRACTICE (5-Step Roadmap) */}
-          <div className="mb-16">
-            <Reveal delay={100}>
-              <div className="text-center mb-10">
-                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
-                  The Learning Arc
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
-                  From Knowledge to Practice
-                </h3>
-              </div>
-            </Reveal>
-
-            <Reveal delay={150}>
-              <div className="rounded-3xl border border-[#D49D44]/30 bg-[#FFF8E8]/60 p-6 sm:p-10 shadow-sm">
-                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-6 relative">
-                  {[
-                    { step: "01", name: "Learn", desc: "Absorb foundational energy philosophy, subtle anatomy & ethics." },
-                    { step: "02", name: "Experience", desc: "Awaken subtle sensory perception to scan and feel auric fields." },
-                    { step: "03", name: "Practice", desc: "Execute hands-on protocols and guided case studies under supervision." },
-                    { step: "04", name: "Integrate", desc: "Incorporate healing disciplines into personal sadhana and daily life." },
-                    { step: "05", name: "Grow", desc: "Attain certification, expand your healing practice, and serve humanity." },
-                  ].map((item, idx) => (
-                    <div key={item.step} className="flex flex-col items-center text-center relative group">
-                      {/* Step Number Badge */}
-                      <div className="size-12 rounded-full border-2 border-[#D49D44] bg-[#FFFFFF] text-[#7A1717] font-display text-base font-bold flex items-center justify-center shadow-md group-hover:bg-[#7A1717] group-hover:text-[#FFFDF8] group-hover:border-[#7A1717] transition-all duration-300 mb-3">
-                        {item.step}
-                      </div>
-
-                      <h4 className="font-display text-lg text-[#2B1208] font-bold">
-                        {item.name}
-                      </h4>
-                      <p className="mt-1.5 text-xs text-[#4B301B] font-sans leading-relaxed">
-                        {item.desc}
-                      </p>
-
-                      {/* Horizontal Connector arrow (desktop only) */}
-                      {idx < 4 && (
-                        <div className="hidden lg:block absolute top-6 -right-3 text-[#D49D44]/60 font-bold text-sm pointer-events-none">
-                          →
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* A PATH FOR EVERY SEEKER */}
-          <div className="mb-16">
-            <Reveal delay={100}>
-              <div className="text-center mb-8">
-                <span className="text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold">
-                  Who Is This For?
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal mt-1">
-                  A Path For Every Seeker
-                </h3>
-              </div>
-            </Reveal>
-
-            <Reveal delay={150}>
-              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-4xl mx-auto">
-                {[
-                  "Spiritual Seekers",
-                  "Energy Practitioners",
-                  "Wellness & Yoga Teachers",
-                  "Holistic Healers",
-                  "Life Coaches & Counselors",
-                  "Ayurvedic Therapists",
-                  "Mind-Body Enthusiasts",
-                  "Caregivers & Families",
-                ].map((seeker) => (
-                  <div
-                    key={seeker}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#A9691C]/25 bg-[#FFFFFF] px-5 py-2.5 text-xs sm:text-sm font-display text-[#2B1208] shadow-sm hover:border-[#D49D44] hover:bg-[#FFF8E8] hover:text-[#7A1717] transition-all duration-200 cursor-default"
-                  >
-                    <span className="size-1.5 rounded-full bg-[#D49D44]" />
-                    <span>{seeker}</span>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-
-          {/* YOUR LEARNING JOURNEY BEGINS HERE (Final CTA Box) */}
+          {/* FINAL CTA: Begin Your Journey of Knowledge & Transformation */}
           <Reveal delay={120}>
-            <div className="rounded-3xl border border-[#A9691C]/30 bg-gradient-to-br from-[#FFF8E8] via-[#FFFFFF] to-[#FFF8E8] p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-xl relative overflow-hidden">
+            <div className="rounded-3xl border border-[#A9691C]/30 bg-gradient-to-br from-[#FFF8E8] via-[#FFFFFF] to-[#FFF8E8] p-8 sm:p-14 text-center max-w-4xl mx-auto shadow-xl relative overflow-hidden">
               <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#D49D44] font-bold mb-3">
                 <TempleDiya className="h-4 w-4 text-[#7A1717]" />
-                <span>Admissions & Inquiries</span>
+                <span>Admissions Open</span>
+                <TempleDiya className="h-4 w-4 text-[#7A1717]" />
               </div>
 
-              <h3 className="font-display text-2xl sm:text-4xl text-[#2B1208] font-normal">
-                Your Learning Journey Begins Here
+              <h3 className="font-display text-2xl sm:text-4xl lg:text-5xl text-[#2B1208] font-normal leading-tight">
+                Begin Your Journey of Knowledge & Transformation
               </h3>
 
-              <p className="mt-4 max-w-xl mx-auto text-sm text-[#4B301B] font-sans leading-relaxed">
-                Connect with our academic counseling team to explore upcoming cohort schedules, syllabus details, and admission requirements.
+              <p className="mt-4 max-w-xl mx-auto text-sm sm:text-base text-[#4B301B] font-sans leading-relaxed">
+                Explore the program that resonates with your path.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => handleOpenConsultation("Academy Admissions & Program Inquiry")}
-                  className="btn-red-luxury inline-flex items-center gap-2.5 rounded-md px-9 py-4 text-xs font-bold uppercase tracking-[0.2em] cursor-pointer shadow-lg hover:scale-105 transition-transform"
+                <a
+                  href="#academy-courses"
+                  className="rounded-md border border-[#D49D44] bg-[#FFF8E8] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 shadow-sm"
                 >
-                  <GraduationCap className="h-4 w-4" />
-                  <span>Enquire Now</span>
-                </button>
+                  Explore All Courses
+                </a>
+
+                <a
+                  href={getWhatsAppUrl("Academy Admission & Program Guidance")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-red-luxury inline-flex items-center gap-2.5 rounded-md px-8 py-3.5 text-xs font-bold uppercase tracking-[0.18em] cursor-pointer shadow-lg hover:scale-105 transition-transform"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
-
       {/* 09. CELEBRATIONS */}
       <section id="celebrations" className="py-16 sm:py-20 bg-[#FFF8E8] border-b border-[#A9691C]/20">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -1517,22 +1611,33 @@ export default function IndexPage() {
 
                 {/* Store Action CTA Buttons */}
                 <div className="mt-8 pt-6 border-t border-[#A9691C]/20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenConsultation("Spiritual Store Visit & Inquiries")}
-                    className="btn-red-luxury flex-1 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md text-center"
+                  <a
+                    href={getWhatsAppUrl("Store: Sacred Sanctuary Store", "Idols, Malas, Crystals, Pooja essentials")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-red-luxury flex-1 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md text-center hover:scale-[1.02] transition-transform"
                   >
-                    <ShoppingBag className="h-4 w-4" />
-                    <span>Inquire / Plan Visit</span>
-                  </button>
+                    <MessageCircle className="h-4 w-4" />
+                    <span>Inquire on WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={RADHE_KRISHNA_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 text-center"
+                  >
+                    <MapPin className="h-4 w-4 text-[#7A1717]" />
+                    <span>Store Location</span>
+                  </a>
 
                   <button
                     type="button"
                     onClick={() => setStoreModalIdx(activeStorePhoto)}
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 cursor-pointer text-center"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#A9691C]/30 bg-[#FFFFFF] px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#4B301B] hover:bg-[#FFF8E8] transition duration-300 cursor-pointer text-center"
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
-                    <span>View All Photos</span>
+                    <span>Photos</span>
                   </button>
                 </div>
               </div>
@@ -1804,10 +1909,21 @@ export default function IndexPage() {
                   <div className="font-sans text-sm text-[#4B301B] leading-relaxed space-y-0.5">
                     <p className="font-medium text-[#2B1208]">Door no : 444</p>
                     <p>A4 - Bulding</p>
-                    <p>Aristo road</p>
-                    <p>Chembukkavu</p>
-                    <p>Thrissur</p>
-                    <p className="text-xs font-semibold text-[#7A1717] pt-1">680005</p>
+                    <p>Aristo road, Chembukkavu</p>
+                    <p>Thrissur, Kerala</p>
+                    <p className="text-xs font-semibold text-[#7A1717] pt-1">PIN: 680005</p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-[#A9691C]/15">
+                    <a
+                      href={RADHE_KRISHNA_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:text-[#D49D44] transition"
+                    >
+                      <MapPin className="h-3.5 w-3.5 text-[#D49D44]" />
+                      <span>Open in Google Maps →</span>
+                    </a>
                   </div>
                 </div>
                 <div className="gold-line mt-6 w-full" />
@@ -1947,7 +2063,7 @@ export default function IndexPage() {
                       </p>
                     </div>
                     <button
-                      onClick={() => handleOpenConsultation(`Sponsor: ${item.name}`)}
+                      onClick={() => window.open(getWhatsAppUrl(`Sponsor: ${item.name}`), "_blank")}
                       className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#7A1717] hover:text-[#D49D44] transition text-left cursor-pointer inline-flex items-center gap-1"
                     >
                       <span>Inquire Sponsorship</span>
@@ -2323,7 +2439,7 @@ export default function IndexPage() {
                 <a href="#" aria-label="Instagram" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><Instagram className="h-4 w-4" /></a>
                 <a href="#" aria-label="YouTube" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><Youtube className="h-4 w-4" /></a>
                 <a href="#" aria-label="Facebook" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><Facebook className="h-4 w-4" /></a>
-                <a href="#" aria-label="WhatsApp" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><MessageCircle className="h-4 w-4" /></a>
+                <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><MessageCircle className="h-4 w-4" /></a>
               </div>
             </div>
           </div>
@@ -2346,6 +2462,12 @@ export default function IndexPage() {
         defaultProgram={selectedProgram}
       />
       <LegalDialog type={legalType} onClose={() => setLegalType(null)} />
+      <CourseModal
+        course={selectedAcademyCourse}
+        isOpen={!!selectedAcademyCourse}
+        onClose={() => setSelectedAcademyCourse(null)}
+        onEnroll={(title) => handleOpenConsultation("Academy Admission: " + title)}
+      />
       <GalleryModal
         items={galleryItems}
         currentIndex={galleryModalIdx}

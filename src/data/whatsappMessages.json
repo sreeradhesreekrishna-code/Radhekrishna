@@ -1,0 +1,33 @@
+{
+  "whatsappPhone": "919995969529",
+  "whatsappDisplayPhone": "+91 99959 69529",
+  "secondaryPhone": "919995859292",
+  "secondaryDisplayPhone": "+91 99958 59292",
+  "mapsUrl": "https://www.google.com/maps/place/10%C2%B030'56.6%22N+76%C2%B013'34.1%22E/@10.5157182,76.2235654,815m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d10.5157182!4d76.2261403?hl=en&entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D",
+  "email": "contact@radhekrishnatapovan.org",
+  "courses": {
+    "vedic-astrology": "Hello! I would like to inquire about the *Vedic Astrology (Jyotish Shastra)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "sound-healing": "Hello! I would like to inquire about the *Sound Healing (Nada Chikitsa)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "vedic-vastu": "Hello! I would like to inquire about the *Vedic Vastu Shastra (Sthapatya Veda)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "vedic-numerology": "Hello! I would like to inquire about the *Vedic Numerology (Sankhya Shastra)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "kapaladhira-shastra": "Hello! I would like to inquire about the *Kapaladhira Shastra (Samudrika Shastra)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "reiki-healing": "Hello! I would like to inquire about the *Reiki Healing (Universal Life Energy)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "pranic-healing": "Hello! I would like to inquire about the *Pranic Healing (Prana Vidya Chikitsa)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details.",
+    "crystal-healing": "Hello! I would like to inquire about the *Crystal Healing (Ratna & Sphatik Chikitsa)* Diploma program at Radhe Krishna Tapovan Academy. Please share syllabus, schedule and admission details."
+  },
+  "sections": {
+    "academyGeneral": "Hello! I would like to inquire about *Academy Admission & Program Guidance* at Radhe Krishna Tapovan. Please share available programs, schedule and enrollment details.",
+    "store": "Hello! I am interested in inquiring about sacred items / visiting the *Spiritual Store* at Radhe Krishna Tapovan (Idols, Malas, Crystals, Pooja essentials). Please guide me.",
+    "consultation": "Hello! I would like to book a *Spiritual Consultation / Guidance Session* with Radhe Krishna Tapovan. Please share available slots and appointment procedure.",
+    "experienceDay": "Hello! I am interested in registering for the *Experience a Day at the Tapovan* Spiritual Journey (Prayer, Meditation, Satsang, Seva). Please share upcoming dates and registration details.",
+    "heroJourney": "Hello! I would like to begin my spiritual journey and learn more about visiting Radhe Krishna Tapovan.",
+    "tridevana": "Hello! I would like to know more about the *Tridevana Temple & Sanctuary Project* and how to be a blessed patron/supporter.",
+    "visit": "Hello! I am planning to visit *Radhe Krishna Tapovan / Bhavan*. Please share visiting timings, darshan schedule and guidelines.",
+    "floatingChat": "Hello! I am visiting your website and would like to connect with Radhe Krishna Tapovan for guidance and darshan."
+  },
+  "templates": {
+    "sevaSponsorship": "Hello! I would like to participate in / sponsor *{itemName}* at Radhe Krishna Tapovan. Please guide me with seva opportunities.",
+    "journeyRegistration": "Hello! I am interested in joining the *{journeyName}* Spiritual Journey at Radhe Krishna Tapovan. Please share upcoming dates and registration details.",
+    "generalInquiry": "Hello! I am visiting your website and would like to inquire about *{topic}*. Please connect with me."
+  }
+}

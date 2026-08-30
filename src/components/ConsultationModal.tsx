@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { buildWhatsAppUrl } from "@/utils/whatsapp";
 import {
   Dialog,
   DialogContent,
@@ -6,7 +7,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { CheckCircle2, Flower2 } from "lucide-react";
+import { CheckCircle2, Flower2, MessageCircle, Send } from "lucide-react";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -23,6 +24,11 @@ export function ConsultationModal({ isOpen, onClose, defaultProgram }: Consultat
     program: defaultProgram || "Spiritual Consultation",
     message: "",
   });
+
+  const getWhatsAppMessageUrl = () => {
+    const text = `Hello! My name is ${formData.name || "Seeker"}. I would like to inquire regarding: *${formData.program || "Spiritual Consultation"}* at Radhe Krishna Tapovan.\nPhone: ${formData.phone || "N/A"}\nEmail: ${formData.email || "N/A"}\nMessage: ${formData.message || "Please share guidance and available slots."}`;
+    return buildWhatsAppUrl(text);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,26 +53,40 @@ export function ConsultationModal({ isOpen, onClose, defaultProgram }: Consultat
           </DialogTitle>
           <DialogDescription className="text-[#4B301B] font-sans text-xs sm:text-sm">
             {submitted
-              ? "Your request has been received. Our spiritual guidance team will connect with you shortly."
+              ? "Your request has been received. You can also connect instantly on WhatsApp below."
               : "Begin your journey towards inner peace, devotion, and Krishna Consciousness."}
           </DialogDescription>
         </DialogHeader>
 
         {submitted ? (
-          <div className="py-6 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF8E8] text-[#4B301B] border border-[#D49D44]/40">
-              <CheckCircle2 className="h-10 w-10 text-[#4B301B]" />
+          <div className="py-6 text-center space-y-4">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF8E8] text-[#4B301B] border border-[#D49D44]/40">
+              <CheckCircle2 className="h-10 w-10 text-[#138808]" />
             </div>
-            <h3 className="font-display text-lg text-[#2B1208] mb-2">Hari Om! Submission Successful</h3>
-            <p className="text-sm font-sans text-[#4B301B] mb-6">
-              Thank you, <span className="text-[#2B1208] font-semibold">{formData.name || "Seeker"}</span>. We look forward to guiding you on the program: <span className="italic text-[#2B1208]">{formData.program}</span>.
+            <h3 className="font-display text-lg text-[#2B1208]">Hari Om! Request Initiated</h3>
+            <p className="text-xs sm:text-sm font-sans text-[#4B301B]">
+              Thank you, <span className="text-[#2B1208] font-semibold">{formData.name || "Seeker"}</span>. We are ready to assist you with: <span className="font-semibold text-[#7A1717]">{formData.program}</span>.
             </p>
-            <button
-              onClick={handleReset}
-              className="w-full bg-[#D49D44] hover:bg-[#A9691C] text-[#2B1208] font-bold py-3 px-6 text-xs uppercase tracking-[0.2em] transition duration-300 rounded-md cursor-pointer shadow-sm"
-            >
-              Close Window
-            </button>
+
+            <div className="pt-2 space-y-2.5">
+              <a
+                href={getWhatsAppMessageUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#138808] hover:bg-[#0f6b06] text-white font-bold py-3.5 px-6 text-xs uppercase tracking-[0.18em] transition duration-300 rounded-md shadow-md"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Continue to WhatsApp (Instant Reply)</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="w-full bg-[#FFF8E8] border border-[#D49D44]/40 hover:bg-[#D49D44] text-[#2B1208] font-bold py-2.5 px-6 text-xs uppercase tracking-[0.18em] transition duration-300 rounded-md cursor-pointer"
+              >
+                Close Window
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4 pt-2">
@@ -107,7 +127,7 @@ export function ConsultationModal({ isOpen, onClose, defaultProgram }: Consultat
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 99959 69529"
                   className="w-full rounded-md border border-[#A9691C]/20 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#2B1208] placeholder-[#957C62] focus:border-[#D49D44] focus:outline-none"
                 />
               </div>
@@ -122,42 +142,59 @@ export function ConsultationModal({ isOpen, onClose, defaultProgram }: Consultat
                 onChange={(e) => setFormData({ ...formData, program: e.target.value })}
                 className="w-full rounded-md border border-[#A9691C]/20 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#2B1208] focus:border-[#D49D44] focus:outline-none"
               >
-                <option value="7-Day Inner Transformation Retreat" className="bg-[#FFFDF8] text-[#2B1208]">7-Day Inner Transformation Retreat</option>
-                <option value="Weekend Spiritual Retreat" className="bg-[#FFFDF8] text-[#2B1208]">Weekend Spiritual Retreat</option>
-                <option value="Kids Gurukulam" className="bg-[#FFFDF8] text-[#2B1208]">Kids Gurukulam</option>
-                <option value="Healing & Meditation Programs" className="bg-[#FFFDF8] text-[#2B1208]">Healing & Meditation Programs</option>
-                <option value="Bhagavad Gita Learning" className="bg-[#FFFDF8] text-[#2B1208]">Bhagavad Gita Learning</option>
-                <option value="Yoga & Pranayama" className="bg-[#FFFDF8] text-[#2B1208]">Yoga & Pranayama</option>
-                <option value="Spiritual Consultation" className="bg-[#FFFDF8] text-[#2B1208]">Personal Spiritual Consultation</option>
-                <option value="Facilitator Training" className="bg-[#FFFDF8] text-[#2B1208]">Facilitator Training</option>
-                <option value="Community Seva" className="bg-[#FFFDF8] text-[#2B1208]">Join Community Seva</option>
-                <option value="Sacred Boutique Inquiry" className="bg-[#FFFDF8] text-[#2B1208]">Spiritual Boutique Item Inquiry</option>
+                <option value="Spiritual Consultation">Personal Spiritual Consultation</option>
+                <option value="One Day with Krishna">One Day with Krishna</option>
+                <option value="7 Days Ashram Immersion">7 Days Ashram Immersion</option>
+                <option value="Pradakshina & Kirtan">Pradakshina & Kirtan</option>
+                <option value="Vedic Astrology Diploma">Vedic Astrology Diploma</option>
+                <option value="Sound Healing Diploma">Sound Healing Diploma</option>
+                <option value="Vedic Vastu Shastra Diploma">Vedic Vastu Shastra Diploma</option>
+                <option value="Vedic Numerology Diploma">Vedic Numerology Diploma</option>
+                <option value="Kapaladhira Shastra Diploma">Kapaladhira Shastra Diploma</option>
+                <option value="Reiki Healing Diploma">Reiki Healing Diploma</option>
+                <option value="Pranic Healing Diploma">Pranic Healing Diploma</option>
+                <option value="Crystal Healing Diploma">Crystal Healing Diploma</option>
+                <option value="Sacred Store Inquiry">Sacred Store Item Inquiry</option>
+                <option value="Community Seva & Annadanam">Community Seva & Annadanam</option>
+                <option value="Tridevana Project Inquiry">Tridevana Project Inquiry</option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs uppercase tracking-wider text-[#4B301B] mb-1 font-semibold">
-                Message / Spiritual Goal
+                Message / Specific Goal
               </label>
               <textarea
-                rows={3}
+                rows={2}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder="Share your intentions or any specific questions..."
-                className="w-full rounded-md border border-[#A9691C]/20 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#2B1208] placeholder-[#957C62] focus:border-[#D49D44] focus:outline-none"
+                placeholder="Share your questions or preferred schedule..."
+                className="w-full rounded-md border border-[#A9691C]/20 bg-[#FFFDF8] px-4 py-2 text-sm text-[#2B1208] placeholder-[#957C62] focus:border-[#D49D44] focus:outline-none"
               />
             </div>
 
-            <button
-              type="submit"
-              className="mt-2 w-full bg-[#D49D44] hover:bg-[#A9691C] text-[#2B1208] font-bold py-3.5 px-6 text-xs uppercase tracking-[0.25em] transition duration-300 rounded-md cursor-pointer shadow-sm"
-            >
-              Submit Booking Request
-            </button>
+            <div className="pt-1 space-y-2">
+              <button
+                type="submit"
+                className="w-full btn-red-luxury inline-flex items-center justify-center gap-2 py-3 px-6 text-xs uppercase tracking-[0.2em] transition duration-300 rounded-md cursor-pointer shadow-sm"
+              >
+                <Send className="h-3.5 w-3.5" />
+                <span>Submit Booking Request</span>
+              </button>
+
+              <a
+                href={getWhatsAppMessageUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#FFF8E8] border border-[#D49D44]/50 hover:bg-[#D49D44] hover:text-[#2B1208] text-[#7A1717] font-bold py-2.5 px-6 text-xs uppercase tracking-[0.16em] transition duration-300 rounded-md"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                <span>Or Chat Directly on WhatsApp</span>
+              </a>
+            </div>
           </form>
         )}
       </DialogContent>
     </Dialog>
   );
 }
-
