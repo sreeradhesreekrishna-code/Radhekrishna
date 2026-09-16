@@ -25,7 +25,7 @@ export interface AcademyCourse {
   duration: string;
   mode: string;
   fee?: string;
-  accent: "gold" | "purple" | "red" | "green" | "amber";
+  accent: "gold" | "purple" | "red" | "green" | "amber" | "orange" | "parrotGreen" | "yellowGold" | string;
   badge: string;
   description: string;
   modules: string[];
@@ -44,38 +44,79 @@ interface CourseModalProps {
 export function CourseModal({ course, isOpen, onClose, onEnroll }: CourseModalProps) {
   if (!course) return null;
 
-  const accentStyles = {
+  const accentStyles = ({
     gold: {
-      badge: "border-[#D49D44]/40 bg-[#FFF8E8] text-[#7A1717]",
+      badge: "border-[#D49D44]/60 bg-[#FFF8E8] text-[#7A1717]",
       border: "border-[#D49D44]/50",
       pill: "bg-[#FFF8E8] text-[#7A1717] border-[#D49D44]/30",
       highlight: "text-[#7A1717]",
+      headerBg: "bg-gradient-to-br from-[#FFFDF5] via-[#FFF8E8] to-[#FFF0C8]/60",
+      bullet: "bg-[#D49D44]",
     },
     purple: {
-      badge: "border-purple-300 bg-purple-50 text-purple-950",
+      badge: "border-purple-300 bg-purple-100 text-purple-950",
       border: "border-purple-400/40",
       pill: "bg-purple-50/80 text-purple-900 border-purple-200",
       highlight: "text-purple-900",
+      headerBg: "bg-gradient-to-br from-[#FAF5FF] via-[#F3E8FF] to-[#E9D5FF]/60",
+      bullet: "bg-purple-600",
     },
     red: {
-      badge: "border-red-300 bg-red-50 text-[#7A1717]",
+      badge: "border-red-300 bg-red-100 text-[#7A1717]",
       border: "border-red-400/40",
       pill: "bg-red-50/80 text-[#7A1717] border-red-200",
       highlight: "text-[#7A1717]",
+      headerBg: "bg-gradient-to-br from-[#FFF1F2] via-[#FFE4E6] to-[#FECDD3]/60",
+      bullet: "bg-[#7A1717]",
     },
     green: {
-      badge: "border-emerald-300 bg-emerald-50 text-emerald-950",
+      badge: "border-emerald-300 bg-emerald-100 text-emerald-950",
       border: "border-emerald-400/40",
       pill: "bg-emerald-50/80 text-emerald-900 border-emerald-200",
       highlight: "text-emerald-900",
+      headerBg: "bg-gradient-to-br from-[#F0FDF4] via-[#DCFCE7] to-[#BBF7D0]/60",
+      bullet: "bg-emerald-600",
     },
     amber: {
-      badge: "border-amber-300 bg-amber-50 text-amber-950",
+      badge: "border-amber-300 bg-amber-100 text-amber-950",
       border: "border-amber-400/40",
       pill: "bg-amber-50/80 text-amber-900 border-amber-200",
       highlight: "text-amber-900",
+      headerBg: "bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A]/60",
+      bullet: "bg-amber-600",
     },
-  }[course.accent || "gold"];
+    orange: {
+      badge: "border-orange-400 bg-orange-100 text-[#9A3412] font-bold",
+      border: "border-orange-400/50",
+      pill: "bg-orange-50 text-orange-900 border-orange-300",
+      highlight: "text-orange-900",
+      headerBg: "bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FED7AA]/70",
+      bullet: "bg-[#EA580C]",
+    },
+    parrotGreen: {
+      badge: "border-lime-400 bg-lime-100 text-[#365314] font-bold",
+      border: "border-lime-400/50",
+      pill: "bg-lime-50 text-lime-900 border-lime-300",
+      highlight: "text-lime-900",
+      headerBg: "bg-gradient-to-br from-[#F7FEE7] via-[#ECFCCB] to-[#D9F99D]/70",
+      bullet: "bg-[#65A30D]",
+    },
+    yellowGold: {
+      badge: "border-yellow-400 bg-yellow-100 text-[#713F12] font-bold",
+      border: "border-yellow-400/50",
+      pill: "bg-yellow-50 text-yellow-900 border-yellow-300",
+      highlight: "text-yellow-900",
+      headerBg: "bg-gradient-to-br from-[#FEFCE8] via-[#FEF08A] to-[#FDE047]/60",
+      bullet: "bg-[#CA8A04]",
+    },
+  } as Record<string, { badge: string; border: string; pill: string; highlight: string; headerBg: string; bullet: string }>)[course.accent || "gold"] || {
+    badge: "border-[#D49D44]/40 bg-[#FFF8E8] text-[#7A1717]",
+    border: "border-[#D49D44]/50",
+    pill: "bg-[#FFF8E8] text-[#7A1717] border-[#D49D44]/30",
+    highlight: "text-[#7A1717]",
+    headerBg: "bg-gradient-to-br from-[#FFFDF5] via-[#FFF8E8] to-[#FFF0C8]/60",
+    bullet: "bg-[#D49D44]",
+  };
 
   const whatsappUrl = getCourseWhatsAppUrl(course.id || course.title);
 
@@ -83,7 +124,7 @@ export function CourseModal({ course, isOpen, onClose, onEnroll }: CourseModalPr
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-3xl border border-[#A9691C]/30 bg-[#FFFDF8] text-[#2B1208] p-0 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
         {/* Top Header Banner */}
-        <div className="relative p-6 sm:p-8 bg-gradient-to-br from-[#FFF8E8] via-[#FFFFFF] to-[#FFF8E8] border-b border-[#A9691C]/20 shrink-0">
+        <div className={`relative p-6 sm:p-8 ${accentStyles.headerBg} border-b border-[#A9691C]/20 shrink-0`}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
             <div className="flex items-center gap-2">
               <span className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider ${accentStyles.badge}`}>
@@ -190,7 +231,7 @@ export function CourseModal({ course, isOpen, onClose, onEnroll }: CourseModalPr
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {course.benefits.map((b, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="size-1.5 rounded-full bg-[#D49D44] shrink-0 mt-1.5" />
+                    <span className={`size-1.5 rounded-full ${accentStyles.bullet} shrink-0 mt-1.5`} />
                     <span>{b}</span>
                   </li>
                 ))}

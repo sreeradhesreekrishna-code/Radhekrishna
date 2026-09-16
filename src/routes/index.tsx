@@ -29,6 +29,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { SacredParticles } from "@/components/SacredParticles";
 import { GalleryModal } from "@/components/GalleryModal";
 import { CourseModal, AcademyCourse } from "@/components/CourseModal";
+import productsData from "@/data/products.json";
 import { getWhatsAppUrl, getSectionWhatsAppUrl, RADHE_KRISHNA_MAPS_URL, RADHE_KRISHNA_WHATSAPP_PHONE } from "@/utils/whatsapp";
 import {
   Heart,
@@ -53,7 +54,7 @@ import {
   X,
   ChevronRight,
   ChevronLeft,
-Quote,
+  Quote,
   ArrowUpRight,
   ShieldCheck,
   Flower2,
@@ -66,7 +67,7 @@ Quote,
   Clock,
   Home,
   Send,
-Gem,
+  Gem,
   Award,
 } from "lucide-react";
 
@@ -171,7 +172,7 @@ const SectionHeaderCenter = ({
   <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
     <div className="flex items-center justify-center gap-2.5 mb-2.5">
       <TempleDiya className="size-3.5 text-[#D49D44]" />
-      <span className="h-px w-8 bg-[#D49D44]/40" />
+      <span className="h-px w-8 bg-[#D49D44]/40" RE />
       <TempleDiya className="size-4 text-[#7A1717]" />
       <span className="h-px w-8 bg-[#D49D44]/40" />
       <TempleDiya className="size-3.5 text-[#D49D44]" />
@@ -229,8 +230,8 @@ function Navigation({ onOpenConsultation }: { onOpenConsultation: (program?: str
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-[#FFFDF8]/95 backdrop-blur-md py-3 border-b border-[#A9691C]/20 shadow-sm"
-          : "bg-gradient-to-b from-[#FFFDF8]/95 via-[#FFFDF8]/60 to-transparent py-4 sm:py-5"
+        ? "bg-[#FFFDF8]/95 backdrop-blur-md py-3 border-b border-[#A9691C]/20 shadow-sm"
+        : "bg-gradient-to-b from-[#FFFDF8]/95 via-[#FFFDF8]/60 to-transparent py-4 sm:py-5"
         }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
@@ -238,11 +239,10 @@ function Navigation({ onOpenConsultation }: { onOpenConsultation: (program?: str
           <img
             src="/Logo.jpeg"
             alt="Radhe Krishna Tapovan Logo"
-            className={`rounded-2xl object-cover border-none bg-transparent shadow-none group-hover:scale-105 transition-all duration-300 transform shrink-0 ${
-              scrolled
+            className={`rounded-2xl object-cover border-none bg-transparent shadow-none group-hover:scale-105 transition-all duration-300 transform shrink-0 ${scrolled
                 ? "h-20 w-20 sm:h-24 sm:w-24"
                 : "h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32"
-            }`}
+              }`}
           />
         </a>
 
@@ -345,7 +345,7 @@ export default function IndexPage() {
       tagline: "Heal with the power of vibrations. Restore balance. Elevate consciousness.",
       duration: "3 Months",
       mode: "Offline & Online",
-      accent: "purple",
+      accent: "yellowGold",
       badge: "Vibrational Science",
       description:
         "Explore the ancient practice of sound, frequencies and healing instruments to support relaxation, balance and holistic wellbeing.",
@@ -375,7 +375,7 @@ export default function IndexPage() {
       tagline: "Harmonize Energy. Enhance Living. Create Prosperity.",
       duration: "4 Months",
       mode: "Offline & Online",
-      accent: "amber",
+      accent: "parrotGreen",
       badge: "Spatial Architecture",
       description:
         "Explore the traditional principles of Vastu Shastra and their application to homes, workplaces and living environments.",
@@ -407,7 +407,7 @@ export default function IndexPage() {
       tagline: "Decode Numbers. Discover Destiny. Design a Meaningful Life.",
       duration: "6 Months",
       mode: "Offline & Online",
-      accent: "gold",
+      accent: "orange",
       badge: "Cosmic Numbers",
       description:
         "Explore the traditional study of numbers, their vibrations and their relationship with life patterns, choices and personal growth.",
@@ -433,8 +433,8 @@ export default function IndexPage() {
       certification: "Professional Diploma in Vedic Numerology.",
     },
     {
-      id: "kapaladhira-shastra",
-      title: "Kapaladhira Shastra",
+      id: "kalpalapathi-shastra",
+      title: "Kalpalapathi Shastra",
       sanskritName: "Samudrika Shastra",
       tagline: "Awaken Insight. Explore Ancient Wisdom. Transform Your Journey.",
       duration: "3–6 Months",
@@ -444,7 +444,7 @@ export default function IndexPage() {
       description:
         "Explore traditional concepts related to karmic patterns, ancestral influences, spiritual practices, energy and personal transformation.",
       modules: [
-        "Introduction to Kapaladhira Shastra",
+        "Introduction to Kalpalapathi Shastra",
         "Anatomy & Symbolism of the Skull",
         "Karma, Manas & Ancestral Imprints",
         "Past Life Analysis Techniques",
@@ -457,10 +457,10 @@ export default function IndexPage() {
         "Understand karmic imprints, mental tendencies (Manas), and ancestral roots",
         "Master past life analysis techniques and karmic cleansing remedies",
         "Learn rituals for spiritual protection, inner alignment, and blessings",
-        "Specialized diploma recognition in Kapaladhira Shastra",
+        "Specialized diploma recognition in Kalpalapathi Shastra",
       ],
       eligibility: "Recommended for counselors, spiritual seekers, energy healers, and Vedic researchers.",
-      certification: "Professional Diploma in Kapaladhira Shastra.",
+      certification: "Professional Diploma in Kalpalapathi Shastra.",
     },
     {
       id: "reiki-healing",
@@ -576,12 +576,19 @@ export default function IndexPage() {
     "@/assets/Products/*.jpeg",
     { eager: true }
   );
-  const productImages = Object.values(productGalleryModules).map((m) => m.default);
-  const productItems = productImages.map((img, idx) => ({
-    title: `Sacred Item #${idx + 1}`,
-    img,
-    caption: "Radhe Krishna Tapovan Sacred Artifacts & Gemstone Collection",
-  }));
+  const productItems = productsData.map((prod) => {
+    const matchingKey = Object.keys(productGalleryModules).find((p) =>
+      p.includes(prod.filename)
+    );
+    const img = matchingKey ? productGalleryModules[matchingKey].default : "";
+    return {
+      id: prod.id,
+      title: prod.name,
+      category: prod.category,
+      img,
+      caption: prod.caption,
+    };
+  });
 
   const storeGalleryModules = import.meta.glob<{ default: string }>(
     "@/assets/store/*.{jpeg,jpg,png,JPEG,JPG,PNG}",
@@ -719,23 +726,23 @@ export default function IndexPage() {
             <div className="lg:col-span-8">
               <Reveal delay={100}>
                 <span className="text-xs uppercase tracking-[0.25em] text-[#D49D44] font-semibold block mb-2">
-                  The Vision Behind Radhe Krishna Tapovan
+                  THE VISION BEHIND RADHE KRISHNA TAPOVAN
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal">
                   Sri Krishna Abhirra
                 </h2>
                 <p className="text-sm font-sans text-[#D49D44] font-medium tracking-wide mt-1">
-                  A Life Dedicated to Krishna Consciousness &amp; Woman Shakti
+                  A Life Dedicated to the Wisdom &amp; Love of Sri Krishna, and the Awakening of Woman Shakti
                 </p>
                 <div className="gold-line mt-3 w-24 mb-5" />
-                
+
                 <p className="font-sans text-sm sm:text-base text-[#4B301B] leading-relaxed mb-4 font-light">
-                  Sri Krishna Abhirra is the guiding founder and spiritual visionary behind Radhe Krishna Tapovan. Her vision is to share the timeless consciousness of Krishna with people across the world—as a living experience of love, devotion, compassion, and inner transformation, while nurturing Woman Shakti as a sanctuary where every woman can discover her dignity, strength, and purpose.
+                  Sri Krishna Abhirra is the Founder and Spiritual Visionary behind Radhe Krishna Tapovan. Her vision is to bring the wisdom, love and consciousness of Radhe Krishna into everyday life — creating a living path of love, devotion, inner transformation and Seva, while awakening the dignity, strength and purpose within every woman.
                 </p>
 
                 <blockquote className="space-y-2 font-sans text-sm sm:text-base text-[#4B301B] leading-relaxed italic border-l-2 border-[#D49D44] pl-4 py-2 bg-[#FFF8E8]/70 rounded-r-lg">
                   <p className="font-medium text-[#2B1208] not-italic">
-                    “Spread the love and consciousness of Radhe and Krishna across the world. Awaken the Shakti within every woman. And create a living community where devotion becomes life, awareness becomes wisdom, and Seva becomes the way we transform the world.”
+                    “Let the love of Radhe Krishna become a living experience, the wisdom of Sri Krishna become a way of life, and the Shakti within every woman become a force of compassion, strength and transformation.”
                   </p>
                 </blockquote>
 
@@ -823,24 +830,25 @@ export default function IndexPage() {
               </Reveal>
             </div>
 
-            <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
               <Reveal delay={200}>
-                <div className="relative rounded-2xl overflow-hidden border border-[#A9691C]/25 shadow-2xl group">
-                  <img
-                    src={tapovanImg}
-                    alt="Yugala Radhe Krishna Tapovan Sanctuary"
-                    className="w-full h-auto max-h-[560px] object-cover object-top transition-transform duration-700 group-hover:scale-105 rounded-2xl"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2B1208]/90 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 text-[#FFFDF8]">
-                    <span className="text-[11px] uppercase tracking-[0.25em] text-[#EEC87B] font-bold block mb-1 font-sans">
-                      Divine Sanctuary
+                <div className="rounded-2xl overflow-hidden border border-[#A9691C]/25 shadow-2xl group bg-[#FFFFFF]">
+                  <div className="overflow-hidden">
+                    <img
+                      src={tapovanImg}
+                      alt="Yugala Radhe Krishna Tapovan Sanctuary"
+                      className="w-full h-auto max-h-[480px] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6 bg-gradient-to-br from-[#FFF8E8] via-[#FFFFFF] to-[#FFF8E8] border-t border-[#D49D44]/30 text-center">
+                    <span className="text-xs uppercase tracking-[0.25em] text-[#7A1717] font-bold block mb-1.5 font-sans">
+                      DIVINE SANCTUARY
                     </span>
-                    <p className="font-display text-base sm:text-lg italic text-[#FFF8E8] leading-snug">
-                      “Two inseparable energies united in perfect harmony—the complete expression of divine love and supreme consciousness.”
+                    <p className="font-display text-base sm:text-lg text-[#2B1208] italic leading-snug">
+                      Where Radhe Krishna lives in every moment.
                     </p>
-                    <div className="mt-3 pt-2 border-t border-[#EEC87B]/30 text-xs uppercase tracking-widest text-[#EEC87B]/90 font-sans">
-                      Yugala Radhe Krishna Tapovan
+                    <div className="mt-3 pt-2.5 border-t border-[#D49D44]/30 text-xs font-bold uppercase tracking-widest text-[#A9691C] font-sans">
+                      YUGALA RADHEKRISHNA TAPOVAN
                     </div>
                   </div>
                 </div>
@@ -1083,28 +1091,37 @@ export default function IndexPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
               {academyCourses.map((c, idx) => {
                 const accentBorder = {
-                  gold: "border-[#D49D44]/45 hover:border-[#D49D44]",
-                  purple: "border-purple-300 hover:border-purple-500",
-                  red: "border-red-300 hover:border-[#7A1717]",
-                  green: "border-emerald-300 hover:border-emerald-600",
-                  amber: "border-amber-300 hover:border-amber-600",
-                }[c.accent];
+                  gold: "border-[#D49D44]/70 hover:border-[#D49D44] shadow-[0_6px_24px_-4px_rgba(212,157,68,0.25)] ring-1 ring-[#D49D44]/20",
+                  purple: "border-purple-300 hover:border-purple-500 shadow-[0_6px_24px_-4px_rgba(168,85,247,0.25)] ring-1 ring-purple-300/30",
+                  red: "border-red-300 hover:border-[#7A1717] shadow-[0_6px_24px_-4px_rgba(220,38,38,0.25)] ring-1 ring-red-300/30",
+                  green: "border-emerald-300 hover:border-emerald-600 shadow-[0_6px_24px_-4px_rgba(16,185,129,0.25)] ring-1 ring-emerald-300/30",
+                  amber: "border-amber-300 hover:border-amber-600 shadow-[0_6px_24px_-4px_rgba(245,158,11,0.25)] ring-1 ring-amber-300/30",
+                  orange: "border-[#FB923C] hover:border-[#EA580C] shadow-[0_6px_28px_-4px_rgba(251,146,60,0.40)] ring-1 ring-[#FB923C]/50",
+                  parrotGreen: "border-[#84CC16] hover:border-[#65A30D] shadow-[0_6px_28px_-4px_rgba(132,204,22,0.40)] ring-1 ring-[#84CC16]/50",
+                  yellowGold: "border-[#EAB308] hover:border-[#CA8A04] shadow-[0_6px_28px_-4px_rgba(234,179,8,0.40)] ring-1 ring-[#EAB308]/50",
+                }[c.accent] || "border-[#D49D44]/60 hover:border-[#D49D44]";
 
                 const accentBg = {
-                  gold: "bg-gradient-to-b from-[#FFFDF5] via-[#FFF8E8] to-[#FFF2D0]/60",
-                  purple: "bg-gradient-to-b from-[#FAF5FF] via-[#F3E8FF]/70 to-[#EDE9FE]/90",
-                  red: "bg-gradient-to-b from-[#FFF1F2] via-[#FFE4E6]/70 to-[#FECDD3]/60",
-                  green: "bg-gradient-to-b from-[#F0FDF4] via-[#DCFCE7]/70 to-[#BBF7D0]/50",
-                  amber: "bg-gradient-to-b from-[#FFFBEB] via-[#FEF3C7]/70 to-[#FDE68A]/50",
-                }[c.accent];
+                  gold: "bg-gradient-to-br from-[#FFFDF5] via-[#FFF8E8] to-[#FFF0C8]",
+                  purple: "bg-gradient-to-br from-[#FAF5FF] via-[#F3E8FF] to-[#E9D5FF]/80",
+                  red: "bg-gradient-to-br from-[#FFF1F2] via-[#FFE4E6] to-[#FECDD3]/90",
+                  green: "bg-gradient-to-br from-[#F0FDF4] via-[#DCFCE7] to-[#BBF7D0]/80",
+                  amber: "bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7] to-[#FDE68A]/80",
+                  orange: "bg-gradient-to-br from-[#FFF7ED] via-[#FFEDD5] to-[#FED7AA]",
+                  parrotGreen: "bg-gradient-to-br from-[#F7FEE7] via-[#ECFCCB] to-[#D9F99D]",
+                  yellowGold: "bg-gradient-to-br from-[#FEFCE8] via-[#FEF08A]/90 to-[#FDE047]/80",
+                }[c.accent] || "bg-gradient-to-b from-[#FFFDF5] via-[#FFF8E8] to-[#FFF2D0]/70";
 
                 const accentBadge = {
-                  gold: "bg-[#FFFFFF]/90 text-[#7A1717] border-[#D49D44]/40 shadow-xs",
-                  purple: "bg-[#FFFFFF]/90 text-purple-950 border-purple-200 shadow-xs",
-                  red: "bg-[#FFFFFF]/90 text-[#7A1717] border-red-200 shadow-xs",
-                  green: "bg-[#FFFFFF]/90 text-emerald-950 border-emerald-200 shadow-xs",
-                  amber: "bg-[#FFFFFF]/90 text-amber-950 border-amber-200 shadow-xs",
-                }[c.accent];
+                  gold: "bg-[#FFFFFF] text-[#7A1717] border-[#D49D44]/70 shadow-xs",
+                  purple: "bg-[#FFFFFF] text-purple-950 border-purple-400 shadow-xs",
+                  red: "bg-[#FFFFFF] text-[#7A1717] border-red-400 shadow-xs",
+                  green: "bg-[#FFFFFF] text-emerald-950 border-emerald-400 shadow-xs",
+                  amber: "bg-[#FFFFFF] text-amber-950 border-amber-400 shadow-xs",
+                  orange: "bg-[#FFEDD5] text-[#9A3412] border-[#FB923C] font-bold shadow-xs",
+                  parrotGreen: "bg-[#ECFCCB] text-[#365314] border-[#84CC16] font-bold shadow-xs",
+                  yellowGold: "bg-[#FEF08A] text-[#713F12] border-[#EAB308] font-bold shadow-xs",
+                }[c.accent] || "bg-[#FFFFFF] text-[#7A1717] border-[#D49D44]/50 shadow-xs";
 
                 const accentHairline = {
                   gold: "via-[#D49D44]",
@@ -1112,15 +1129,32 @@ export default function IndexPage() {
                   red: "via-[#7A1717]",
                   green: "via-emerald-500",
                   amber: "via-amber-500",
-                }[c.accent];
+                  orange: "via-[#EA580C]",
+                  parrotGreen: "via-[#65A30D]",
+                  yellowGold: "via-[#CA8A04]",
+                }[c.accent] || "via-[#D49D44]";
+
+                const accentBullet = {
+                  gold: "bg-[#D49D44]",
+                  purple: "bg-purple-600",
+                  red: "bg-[#7A1717]",
+                  green: "bg-emerald-600",
+                  amber: "bg-amber-600",
+                  orange: "bg-[#EA580C]",
+                  parrotGreen: "bg-[#65A30D]",
+                  yellowGold: "bg-[#CA8A04]",
+                }[c.accent] || "bg-[#D49D44]";
 
                 const accentCta = {
-                  gold: "border-[#D49D44]/50 bg-[#FFFFFF]/95 text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717]",
-                  purple: "border-purple-300 bg-[#FFFFFF]/95 text-purple-950 hover:bg-purple-900 hover:text-purple-50 hover:border-purple-900",
-                  red: "border-red-300 bg-[#FFFFFF]/95 text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717]",
-                  green: "border-emerald-300 bg-[#FFFFFF]/95 text-emerald-950 hover:bg-emerald-900 hover:text-emerald-50 hover:border-emerald-900",
-                  amber: "border-amber-300 bg-[#FFFFFF]/95 text-amber-950 hover:bg-amber-900 hover:text-amber-50 hover:border-amber-900",
-                }[c.accent];
+                  gold: "border-[#D49D44]/70 bg-[#FFFFFF] text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717]",
+                  purple: "border-purple-400 bg-[#FFFFFF] text-purple-950 hover:bg-purple-900 hover:text-purple-50 hover:border-purple-900",
+                  red: "border-red-400 bg-[#FFFFFF] text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717]",
+                  green: "border-emerald-400 bg-[#FFFFFF] text-emerald-950 hover:bg-emerald-900 hover:text-emerald-50 hover:border-emerald-900",
+                  amber: "border-amber-400 bg-[#FFFFFF] text-amber-950 hover:bg-amber-900 hover:text-amber-50 hover:border-amber-900",
+                  orange: "border-[#FB923C] bg-[#FFF7ED] text-[#9A3412] hover:bg-[#EA580C] hover:text-[#FFFFFF] hover:border-[#EA580C] font-bold",
+                  parrotGreen: "border-[#84CC16] bg-[#F7FEE7] text-[#365314] hover:bg-[#65A30D] hover:text-[#FFFFFF] hover:border-[#65A30D] font-bold",
+                  yellowGold: "border-[#EAB308] bg-[#FEFCE8] text-[#713F12] hover:bg-[#CA8A04] hover:text-[#FFFFFF] hover:border-[#CA8A04] font-bold",
+                }[c.accent] || "border-[#D49D44]/60 bg-[#FFFFFF] text-[#7A1717]";
 
                 return (
                   <Reveal key={c.id} delay={(idx % 2) * 80}>
@@ -1161,7 +1195,7 @@ export default function IndexPage() {
                           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-[13px] text-[#2B1208]/90 font-sans">
                             {c.modules.map((mod, mIdx) => (
                               <li key={mIdx} className="flex items-start gap-2">
-                                <span className="size-1.5 rounded-full bg-[#D49D44] shrink-0 mt-1.5" />
+                                <span className={"size-1.5 rounded-full shrink-0 mt-1.5 " + accentBullet} />
                                 <span className="leading-snug">{mod}</span>
                               </li>
                             ))}
@@ -1368,16 +1402,16 @@ export default function IndexPage() {
           />
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
-            {productImages.map((img, idx) => (
-              <Reveal key={idx} delay={(idx % 8) * 40}>
+            {productItems.map((prod, idx) => (
+              <Reveal key={prod.title} delay={(idx % 8) * 40}>
                 <div
                   onClick={() => setProductModalIdx(idx)}
                   className="group relative rounded-2xl overflow-hidden border border-[#A9691C]/20 bg-[#FFFFFF] shadow-sm hover:border-[#D49D44] hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
                 >
                   <div className="aspect-square w-full overflow-hidden bg-[#FFF8E8] relative flex items-center justify-center">
                     <img
-                      src={img}
-                      alt={`Product Item ${idx + 1}`}
+                      src={prod.img}
+                      alt={prod.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#2B1208]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
@@ -1388,19 +1422,27 @@ export default function IndexPage() {
                     </div>
                   </div>
 
-                  <div className="p-3 sm:p-4 bg-[#FFFFFF] flex items-center justify-between border-t border-[#A9691C]/15">
-                    <span className="font-display text-xs sm:text-sm text-[#2B1208] font-medium group-hover:text-[#7A1717] transition">
-                      Sacred Item #{idx + 1}
-                    </span>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOpenConsultation(`Product Inquiry: Item #${idx + 1}`);
-                      }}
-                      className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:text-[#D49D44] transition cursor-pointer"
-                    >
-                      Inquire
-                    </button>
+                  <div className="p-3 sm:p-4 bg-[#FFFFFF] flex flex-col justify-between flex-1 border-t border-[#A9691C]/15 gap-2">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#D49D44] bg-[#FFF8E8] px-2 py-0.5 rounded border border-[#D49D44]/30 mb-1 inline-block">
+                        {prod.category}
+                      </span>
+                      <h4 className="font-display text-xs sm:text-sm text-[#2B1208] font-medium group-hover:text-[#7A1717] transition leading-snug line-clamp-2">
+                        {prod.title}
+                      </h4>
+                    </div>
+                    <div className="flex items-center justify-between pt-1 border-t border-[#A9691C]/10">
+                      <span className="text-[10px] text-[#4B301B]/80 italic">Authentic &amp; Consecrated</span>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenConsultation(`Product Inquiry: ${prod.title}`);
+                        }}
+                        className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:text-[#D49D44] transition cursor-pointer"
+                      >
+                        Inquire
+                      </button>
+                    </div>
                   </div>
                 </div>
               </Reveal>
@@ -1522,11 +1564,10 @@ export default function IndexPage() {
                           key={idx}
                           type="button"
                           onClick={() => setActiveStorePhoto(idx)}
-                          className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer text-left ${
-                            isActive
+                          className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all duration-300 cursor-pointer text-left ${isActive
                               ? "border-[#D49D44] ring-2 ring-[#D49D44]/40 scale-[1.02] shadow-md"
                               : "border-[#A9691C]/20 opacity-70 hover:opacity-100 hover:border-[#D49D44]/70"
-                          }`}
+                            }`}
                         >
                           <img
                             src={img}
@@ -1643,42 +1684,6 @@ export default function IndexPage() {
               </div>
             </div>
           </div>
-
-          {/* Bottom Store Trust Strip */}
-          <Reveal delay={120}>
-            <div className="mt-10 rounded-2xl border border-[#D49D44]/30 bg-[#FFFDF8] p-6 sm:p-8 shadow-sm">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                <div className="flex flex-col items-center">
-                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
-                  <span className="font-display text-sm font-semibold text-[#2B1208]">Sanctified Space</span>
-                  <span className="text-[11px] text-[#4B301B] mt-0.5">Located inside Tapovan</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
-                    <HandHeart className="h-5 w-5" />
-                  </div>
-                  <span className="font-display text-sm font-semibold text-[#2B1208]">Handpicked Items</span>
-                  <span className="text-[11px] text-[#4B301B] mt-0.5">Vetted for spiritual authenticity</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
-                    <Flame className="h-5 w-5" />
-                  </div>
-                  <span className="font-display text-sm font-semibold text-[#2B1208]">Arati Blessed</span>
-                  <span className="text-[11px] text-[#4B301B] mt-0.5">Infused with holy mantras</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <div className="p-3 bg-[#FFF8E8] border border-[#D49D44]/30 rounded-xl text-[#7A1717] mb-2">
-                    <Gift className="h-5 w-5" />
-                  </div>
-                  <span className="font-display text-sm font-semibold text-[#2B1208]">Pilgrim Souvenirs</span>
-                  <span className="text-[11px] text-[#4B301B] mt-0.5">Carry blessings home</span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
@@ -1764,7 +1769,7 @@ export default function IndexPage() {
                   Sri Krishna Abhirra
                 </h2>
                 <h3 className="mt-2 text-base sm:text-lg font-display text-[#D49D44] font-medium">
-                  A Life Dedicated to Krishna Consciousness &amp; Woman Shakti
+                  A Life Dedicated to the Wisdom &amp; Love of Sri Krishna, and the Awakening of Woman Shakti
                 </h3>
                 <div className="gold-line mt-4 w-32 mb-8" />
               </Reveal>
@@ -1772,7 +1777,7 @@ export default function IndexPage() {
               <Reveal delay={150}>
                 <div className="space-y-6 font-sans text-base text-[#4B301B] leading-relaxed">
                   <p>
-                    Sri Krishna Abhirra is the guiding founder and spiritual visionary behind Radhe Krishna Tapovan, inspired by a deep and enduring devotion to Sri Krishna and Radhe. Her vision is to share the timeless consciousness of Krishna with people across the world—not merely as a philosophy or belief, but as a living experience of love, devotion, awareness, compassion and inner transformation. Through the divine love of Radhe and Krishna, she envisions creating spaces where people can step away from the noise of life, reconnect with their inner self, experience devotion, discover spiritual wisdom and gradually bring Krishna Consciousness into their everyday living. Radhe represents the depth of divine love and surrender; Krishna represents consciousness, wisdom, joy and the art of living. Together, their eternal love becomes the heart of the Tapovan—a path that inspires people to live with greater love, awareness and purpose.
+                    Sri Krishna Abhirra is the guiding founder and spiritual visionary behind Radhe Krishna Tapovan, inspired by a deep and enduring devotion to Sri Radhe and Sri Krishna. Her vision is to share the timeless consciousness of Krishna with people across the world—not merely as a philosophy or belief, but as a living experience of love, devotion, awareness, compassion and inner transformation. Through the divine love of Sri Radhe and Sri Krishna, she envisions creating spaces where people can step away from the noise of life, reconnect with their inner self, experience devotion, discover spiritual wisdom and gradually bring Krishna Consciousness into their everyday living. Radhe represents the depth of divine love and surrender; Krishna represents consciousness, wisdom, joy and the art of living. Together, their eternal love becomes the heart of the Tapovan—a path that inspires people to live with greater love, awareness and purpose.
                   </p>
 
                   <p>
@@ -1942,7 +1947,104 @@ export default function IndexPage() {
         </div>
       </section>
 
-      {/* 13. BLESSED OPPORTUNITY TO SERVE THE DIVINE (TEMPLE SPONSORSHIP) */}
+      {/* 13. OUR NEXT DIVINE PROJECT (TRIDEVANA) - UPCOMING PROJECT */}
+      <section id="tridevana" className="py-16 sm:py-20 bg-[#2B1208] text-[#FFF8E8] border-b border-[#D49D44]/30 relative">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-14">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#EEC87B]/40 bg-[#5A1F16]/80 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.25em] text-[#EEC87B] mb-3">
+                <TempleDiya className="h-3.5 w-3.5 text-[#EEC87B]" />
+                <span>AN UPCOMING PROJECT</span>
+                <TempleDiya className="h-3.5 w-3.5 text-[#EEC87B]" />
+              </div>
+              <h2 className="font-display text-4xl sm:text-5xl text-[#FFF8E8] font-normal tracking-tight">
+                Tridevana – A Sacred Temple &amp; Yogashram
+              </h2>
+              <p className="text-lg font-display text-[#EEC87B] mt-1">
+                A Vision for the Future
+              </p>
+              <div className="gold-line mt-4 mx-auto w-32" />
+            </div>
+          </Reveal>
+
+          <Reveal delay={100}>
+            <div className="max-w-3xl mx-auto space-y-4 text-base text-[#FFF8E8]/90 leading-relaxed font-sans text-center mb-14">
+              <p>
+                Inspired by the divine love and teachings of Sri Radhe and Sri Krishna, our next sacred project, Tridevana Temple &amp; Yogashram, is envisioned as a spiritual destination where ancient wisdom meets conscious living.
+              </p>
+              <p>
+                Tridevana will be a divine space dedicated to devotion, meditation, yoga, spiritual learning, healing, and self-realization—a place where seekers can experience inner peace, divine connection, and the timeless beauty of Indian spiritual traditions.
+              </p>
+              <p>
+                Through sacred architecture, peaceful gardens, meditation spaces, cultural activities, and spiritual gatherings, Tridevana aims to create an atmosphere where every visitor can reconnect with the Divine and discover harmony within themselves.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* Vision of Tridevana */}
+          <Reveal delay={150}>
+            <div className="p-8 rounded-2xl border border-[#D49D44]/40 bg-[#5A1F16]/70 max-w-3xl mx-auto mb-14 text-center shadow-2xl">
+              <h3 className="font-display text-xl text-[#EEC87B] font-medium mb-3">
+                The Vision of Tridevana
+              </h3>
+              <p className="text-sm text-[#FFF8E8]/80 mb-4 font-sans italic">
+                To create a living spiritual ecosystem where:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#FFF8E8]/90 font-sans text-left">
+                <div className="flex items-center gap-2 p-2.5 rounded bg-[#2B1208] border border-[#D49D44]/30">
+                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
+                  <span>Devotion becomes an experience</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded bg-[#2B1208] border border-[#D49D44]/30">
+                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
+                  <span>Meditation becomes a way of life</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded bg-[#2B1208] border border-[#D49D44]/30">
+                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
+                  <span>Wisdom becomes practical living</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 rounded bg-[#2B1208] border border-[#D49D44]/30">
+                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
+                  <span>Nature becomes a place of healing</span>
+                </div>
+                <div className="flex items-center gap-2 p-2.5 sm:col-span-2 justify-center rounded bg-[#2B1208] border border-[#D49D44]/30">
+                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
+                  <span>Community becomes a family of love and compassion</span>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Epilogue Banner */}
+          <Reveal delay={200}>
+            <div className="p-8 sm:p-10 rounded-2xl border border-[#D49D44]/50 bg-gradient-to-r from-[#5A1F16] via-[#2B1208] to-[#5A1F16] text-center max-w-3xl mx-auto shadow-2xl space-y-3">
+              <span className="text-xs uppercase tracking-[0.25em] text-[#EEC87B] font-bold block">
+                A Divine Abode in the Making
+              </span>
+              <p className="text-base text-[#FFF8E8]/90 font-sans italic">
+                "From the love of Radhe and Krishna, a vision is born—to create sacred spaces where every soul can experience devotion, peace, wisdom, and the presence of the Divine."
+              </p>
+              <div className="pt-2 font-display text-2xl sm:text-3xl text-[#EEC87B] font-medium">
+                Coming Soon – Tridevana Temple &amp; Yogashram
+              </div>
+              <p className="text-xs text-[#EEC87B]/75 uppercase tracking-widest font-sans">
+                A journey from devotion to realization, from knowledge to experience, from seeking to becoming.
+              </p>
+              <div className="pt-3">
+                <button
+                  onClick={() => handleOpenConsultation("Tridevana Project Inquiry")}
+                  className="rounded-md bg-gradient-to-r from-[#EEC87B] to-[#D49D44] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#2B1208] hover:brightness-105 transition cursor-pointer shadow-md inline-flex items-center gap-2"
+                >
+                  <span>Inquire &amp; Support Tridevana</span>
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 14. BLESSED OPPORTUNITY TO SERVE THE DIVINE (TEMPLE SPONSORSHIP) */}
       <section id="temple-sponsorship" className="py-16 sm:py-24 bg-[#FFFDF8] border-b border-[#A9691C]/20 relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <SectionHeaderCenter
@@ -2083,250 +2185,186 @@ export default function IndexPage() {
             </Reveal>
           </div>
 
-          {/* Donation for Temple Square Feet - Tier Table */}
-          <div className="mb-16">
+          {/* Donation for Temple Square Feet - Simple Responsive Table */}
+          <div>
             <Reveal delay={100}>
-              <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="text-center max-w-3xl mx-auto mb-8">
                 <span className="text-xs uppercase tracking-[0.25em] text-[#D49D44] font-semibold block mb-2">
                   Contribution Tiers
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal">
                   Donation for Temple Square Feet
                 </h3>
+                <p className="font-sans text-sm text-[#4B301B] mt-2">
+                  Sponsor sacred square footage at ₹3,500/sqft and build an eternal legacy of faith.
+                </p>
                 <div className="gold-line mt-3 mx-auto w-24" />
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {[
-                { sqft: "For one thousand square feet", amount: "₹ 35,00,000", badge: "Grand Patron" },
-                { sqft: "For five hundred square feet", amount: "₹ 17,50,000", badge: "Principal Benefactor" },
-                { sqft: "For two fifty square feet", amount: "₹ 8,75,000", badge: "Sanctuary Pillar" },
-                { sqft: "For one hundred square feet", amount: "₹ 3,50,000", badge: "Temple Guardian" },
-                { sqft: "For fifty square feet", amount: "₹ 1,75,000", badge: "Sacred Builder" },
-                { sqft: "For thirty square feet", amount: "₹ 1,05,000", badge: "Devotional Sponsor" },
-                { sqft: "For twenty square feet", amount: "₹ 70,000", badge: "Seva Patron" },
-                { sqft: "For ten square feet", amount: "₹ 35,000", badge: "Blessing Sponsor" },
-                { sqft: "For five square feet", amount: "₹ 17,500", badge: "Faith Supporter" },
-                { sqft: "For three square feet", amount: "₹ 10,500", badge: "Temple Seva" },
-                { sqft: "For two square feet", amount: "₹ 7,000", badge: "Sacred Footstep" },
-                { sqft: "For one square feet", amount: "₹ 3,500", badge: "Devotee Offering" },
-              ].map((tier, idx) => (
-                <Reveal key={tier.sqft} delay={idx * 30}>
-                  <div className="h-full p-5 rounded-xl border border-[#A9691C]/20 bg-[#FFFFFF] hover:border-[#D49D44] transition duration-300 shadow-sm flex flex-col justify-between group">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-[10px] uppercase font-bold tracking-widest text-[#D49D44] bg-[#FFF8E8] px-2 py-0.5 rounded border border-[#D49D44]/30">
-                          {tier.badge}
-                        </span>
-                        <span className="text-xs font-semibold text-[#7A1717] font-mono">₹3,500/sqft</span>
-                      </div>
-                      <h4 className="font-display text-base text-[#2B1208] font-medium group-hover:text-[#7A1717] transition">
-                        {tier.sqft}
-                      </h4>
-                      <div className="mt-2 font-display text-xl sm:text-2xl text-[#7A1717] font-bold">
-                        {tier.amount}
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delay={150}>
+              <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-[#A9691C]/30 bg-[#FFFFFF] shadow-md">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse font-sans text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-[#FFF8E8] border-b border-[#A9691C]/25 text-[#7A1717]">
+                        <th className="py-3.5 px-4 sm:px-6 font-display font-bold uppercase tracking-wider text-xs">
+                          Category / Patron Tier
+                        </th>
+                        <th className="py-3.5 px-4 sm:px-6 font-display font-bold uppercase tracking-wider text-xs">
+                          Square Feet
+                        </th>
+                        <th className="py-3.5 px-4 sm:px-6 font-display font-bold uppercase tracking-wider text-xs text-center">
+                          Rate
+                        </th>
+                        <th className="py-3.5 px-4 sm:px-6 font-display font-bold uppercase tracking-wider text-xs text-right">
+                          Sacred Offering
+                        </th>
+                        <th className="py-3.5 px-4 sm:px-6 font-display font-bold uppercase tracking-wider text-xs text-center">
+                          Action
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#A9691C]/15 text-[#4B301B]">
+                      {[
+                        { tier: "Grand Patron", sqft: "For one thousand square feet (1,000 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 35,00,000" },
+                        { tier: "Principal Benefactor", sqft: "For five hundred square feet (500 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 17,50,000" },
+                        { tier: "Sanctuary Pillar", sqft: "For two fifty square feet (250 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 8,75,000" },
+                        { tier: "Temple Guardian", sqft: "For one hundred square feet (100 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 3,50,000" },
+                        { tier: "Sacred Builder", sqft: "For fifty square feet (50 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 1,75,000" },
+                        { tier: "Devotional Sponsor", sqft: "For thirty square feet (30 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 1,05,000" },
+                        { tier: "Seva Patron", sqft: "For twenty square feet (20 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 70,000" },
+                        { tier: "Blessing Sponsor", sqft: "For ten square feet (10 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 35,000" },
+                        { tier: "Faith Supporter", sqft: "For five square feet (5 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 17,500" },
+                        { tier: "Temple Seva", sqft: "For three square feet (3 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 10,500" },
+                        { tier: "Sacred Footstep", sqft: "For two square feet (2 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 7,000" },
+                        { tier: "Devotee Offering", sqft: "For one square feet (1 sq.ft)", rate: "₹3,500/sqft", amount: "₹ 3,500" },
+                      ].map((item, idx) => (
+                        <tr
+                          key={item.tier}
+                          className={`hover:bg-[#FFF8E8]/70 transition-colors ${
+                            idx % 2 === 0 ? "bg-[#FFFFFF]" : "bg-[#FFFDF8]"
+                          }`}
+                        >
+                          <td className="py-3.5 px-4 sm:px-6 font-display font-medium text-[#2B1208]">
+                            <span className="inline-block">{item.tier}</span>
+                          </td>
+                          <td className="py-3.5 px-4 sm:px-6 font-medium text-[#4B301B]">
+                            {item.sqft}
+                          </td>
+                          <td className="py-3.5 px-4 sm:px-6 text-center text-xs font-mono text-[#7A1717]">
+                            {item.rate}
+                          </td>
+                          <td className="py-3.5 px-4 sm:px-6 text-right font-display text-base sm:text-lg font-bold text-[#7A1717]">
+                            {item.amount}
+                          </td>
+                          <td className="py-3.5 px-4 sm:px-6 text-center">
+                            <button
+                              type="button"
+                              onClick={() => handleOpenConsultation(`Sponsor: ${item.tier} (${item.sqft})`)}
+                              className="inline-flex items-center justify-center rounded-md border border-[#D49D44] bg-[#FFF8E8] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#7A1717] hover:bg-[#7A1717] hover:text-[#FFFDF8] hover:border-[#7A1717] transition shadow-2xs cursor-pointer"
+                            >
+                              Sponsor
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </Reveal>
           </div>
-
-          {/* Contact & Trust Management Information */}
-          <Reveal delay={250}>
-            <div className="p-8 sm:p-10 rounded-2xl border-2 border-[#D49D44]/60 bg-gradient-to-br from-[#FFF8E8] via-[#FFFFFF] to-[#FFF8E8] shadow-lg max-w-4xl mx-auto">
-              <div className="text-center mb-8">
-                <span className="text-xs uppercase tracking-[0.25em] text-[#D49D44] font-semibold block mb-2">
-                  Connect &amp; Contribute
-                </span>
-                <h3 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal">
-                  Temple Office &amp; Trust Management
-                </h3>
-                <p className="mt-2 font-sans text-sm text-[#4B301B]">
-                  We warmly welcome your inquiries, donations, and other forms of support.
-                </p>
-                <div className="gold-line mt-3 mx-auto w-24" />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start mb-8">
-                <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#A9691C]/20 shadow-sm space-y-2">
-                  <span className="text-xs uppercase tracking-wider text-[#7A1717] font-bold block">
-                    Temple Office Address
-                  </span>
-                  <div className="font-sans text-sm text-[#4B301B] space-y-0.5">
-                    <p className="font-semibold text-[#2B1208]">Radhe Krishna Tapovan</p>
-                    <p>Door no : 444, A4 – Building, Aristo road</p>
-                    <p>Chembukkavu, Thrissur 680005</p>
-                  </div>
-                </div>
-
-                <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#A9691C]/20 shadow-sm space-y-2">
-                  <span className="text-xs uppercase tracking-wider text-[#7A1717] font-bold block">
-                    Trust Management
-                  </span>
-                  <div className="font-sans text-sm text-[#4B301B] space-y-1">
-                    <p>
-                      <span className="font-medium text-[#2B1208]">WhatsApp: </span>
-                      <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#7A1717] hover:text-gold font-semibold transition">99 95 96 95 29</a>,{" "}
-                      <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#7A1717] hover:text-gold font-semibold transition">99 95 85 92 92</a>
-                    </p>
-                    <p>
-                      <span className="font-medium text-[#2B1208]">Email: </span>
-                      <a href="mailto:contact@radhekrishnatapovan.org" className="text-[#7A1717] hover:text-gold font-semibold transition">contact@radhekrishnatapovan.org</a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-center border-t border-[#D49D44]/30 pt-6">
-                <p className="font-display text-base text-[#7A1717] italic">
-                  “May the grace of the Divine be with you always, and may your devotion lead to infinite blessings for you and your family.”
-                </p>
-                <div className="mt-6 flex justify-center">
-                  <button
-                    onClick={() => handleOpenConsultation("Blessed Opportunity to Serve the Divine")}
-                    className="btn-red-luxury inline-flex items-center gap-2.5 rounded-md px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer shadow-md"
-                  >
-                    <span>Connect with Temple Office</span>
-                    <ChevronRight className="h-4 w-4 text-[#FFFDF8]" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
-      {/* 14. OUR NEXT DIVINE PROJECT (TRIDEVANA) */}
-      <section id="tridevana" className="py-16 sm:py-20 bg-[#2B1208] text-[#FFF8E8] border-b border-[#D49D44]/30 relative">
+      {/* 15. COMBINED FOOTER & TEMPLE OFFICE & TRUST MANAGEMENT */}
+      <footer className="border-t border-[#D49D44]/30 bg-[#2B1208] text-[#FFF8E8] pt-14 pb-10 relative">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <Reveal>
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-xs uppercase tracking-[0.3em] text-[#EEC87B] font-bold block mb-2">
-                OUR NEXT DIVINE PROJECT
+          {/* Temple Office & Trust Management Combined Header */}
+          <div className="mb-14 rounded-2xl border-2 border-[#D49D44]/50 bg-gradient-to-br from-[#5A1F16] via-[#2B1208] to-[#5A1F16] p-8 sm:p-12 shadow-2xl">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <span className="text-xs uppercase tracking-[0.25em] text-[#EEC87B] font-bold block mb-2">
+                Connect &amp; Contribute
               </span>
-              <h2 className="font-display text-4xl sm:text-5xl text-[#FFF8E8] font-normal tracking-tight">
-                Tridevana – A Sacred Temple & Yogashram
-              </h2>
-              <p className="text-lg font-display text-[#EEC87B] mt-1">
-                A Vision for the Future
-              </p>
-              <div className="gold-line mt-4 mx-auto w-32" />
-            </div>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <div className="max-w-3xl mx-auto space-y-4 text-base text-[#FFF8E8]/90 leading-relaxed font-sans text-center mb-14">
-              <p>
-                Inspired by the divine love and teachings of Sri Radhe and Sri Krishna, our next sacred project, Tridevana Temple & Yogashram, is envisioned as a spiritual destination where ancient wisdom meets conscious living.
-              </p>
-              <p>
-                Tridevana will be a divine space dedicated to devotion, meditation, yoga, spiritual learning, healing, and self-realization—a place where seekers can experience inner peace, divine connection, and the timeless beauty of Indian spiritual traditions.
-              </p>
-              <p>
-                Through sacred architecture, peaceful gardens, meditation spaces, cultural activities, and spiritual gatherings, Tridevana aims to create an atmosphere where every visitor can reconnect with the Divine and discover harmony within themselves.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Vision of Tridevana */}
-          <Reveal delay={150}>
-            <div className="p-8 rounded-2xl border border-[#D49D44]/40 bg-[#5A1F16]/70 max-w-3xl mx-auto mb-14 text-center shadow-2xl">
-              <h3 className="font-display text-xl text-[#EEC87B] font-medium mb-3">
-                The Vision of Tridevana
+              <h3 className="font-display text-2xl sm:text-4xl text-[#FFF8E8] font-normal">
+                Temple Office &amp; Trust Management
               </h3>
-              <p className="text-sm text-[#FFF8E8]/80 mb-4 font-sans italic">
-                To create a living spiritual ecosystem where:
+              <p className="mt-2 font-sans text-sm text-[#FFF8E8]/85">
+                We warmly welcome your inquiries, donations, and other forms of support.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#FFF8E8]/90 font-sans text-left">
-                <div className="flex items-center gap-2 p-2 rounded bg-[#2B1208] border border-[#D49D44]/30">
-                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
-                  <span>Devotion becomes an experience</span>
-                </div>
-                <div className="flex items-center gap-2 p-2 rounded bg-[#2B1208] border border-[#D49D44]/30">
-                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
-                  <span>Meditation becomes a way of life</span>
-                </div>
-                <div className="flex items-center gap-2 p-2 rounded bg-[#2B1208] border border-[#D49D44]/30">
-                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
-                  <span>Wisdom becomes practical living</span>
-                </div>
-                <div className="flex items-center gap-2 p-2 rounded bg-[#2B1208] border border-[#D49D44]/30">
-                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
-                  <span>Nature becomes a place of healing</span>
-                </div>
-                <div className="flex items-center gap-2 p-2 sm:col-span-2 justify-center rounded bg-[#2B1208] border border-[#D49D44]/30">
-                  <Flower2 className="h-4 w-4 text-[#EEC87B] shrink-0" />
-                  <span>Community becomes a family of love and compassion</span>
+              <div className="gold-line mt-3 mx-auto w-24" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-8">
+              <div className="p-5 rounded-xl bg-[#2B1208]/90 border border-[#D49D44]/30 shadow-md space-y-2">
+                <span className="text-xs uppercase tracking-wider text-[#EEC87B] font-bold block">
+                  Temple Office Address
+                </span>
+                <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-0.5">
+                  <p className="font-semibold text-[#FFFDF8]">Radhe Krishna Tapovan</p>
+                  <p>Door no : 444, A4 – Building, Aristo road</p>
+                  <p>Chembukkavu, Thrissur 680005</p>
                 </div>
               </div>
-            </div>
-          </Reveal>
 
-          {/* Tridevana Will Include (10 items) */}
-          <Reveal delay={200}>
-            <div className="mb-14">
-              <h3 className="font-display text-2xl text-center text-[#FFF8E8] font-normal mb-8">
-                Tridevana Will Include
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                {[
-                  { title: "Sacred Temple Spaces", desc: "Spaces dedicated to prayer, devotion, and divine remembrance." },
-                  { title: "Meditation & Yoga Halls", desc: "Peaceful environments for meditation, yoga, breathwork, and inner stillness." },
-                  { title: "Spiritual Learning Centre", desc: "A place to explore spiritual wisdom, philosophy, culture, and conscious living." },
-                  { title: "Bhagavad Gita & Vedic Wisdom Programs", desc: "Discover timeless teachings and their relevance to everyday life." },
-                  { title: "Retreat Facilities", desc: "Spaces designed for deeper reflection, spiritual journeys, and transformative retreats." },
-                  { title: "Nature Gardens & Sacred Groves", desc: "Peaceful natural spaces for walking, contemplation, meditation, and connection with nature." },
-                  { title: "Sattvic Food & Community Dining", desc: "Simple, nourishing food shared in the spirit of gratitude and togetherness." },
-                  { title: "Cultural Celebrations", desc: "Spaces for festivals, music, traditional arts, devotional gatherings, and cultural expression." },
-                  { title: "Healing & Wellness Experiences", desc: "Holistic experiences that encourage balance, awareness, and inner wellbeing." },
-                  { title: "Spaces for Seva and Gatherings", desc: "Open spaces where people can come together in service, devotion, learning, and community." },
-                ].map((feat) => (
-                  <div key={feat.title} className="p-4 rounded-xl border border-[#D49D44]/30 bg-[#5A1F16]/60 hover:border-[#EEC87B] transition duration-300 flex flex-col justify-between shadow-md">
-                    <div>
-                      <Flower2 className="h-4 w-4 text-[#EEC87B] mb-2" />
-                      <h4 className="font-display text-sm text-[#EEC87B] font-medium">{feat.title}</h4>
-                      <p className="text-xs text-[#FFF8E8]/85 mt-1 leading-relaxed font-sans">{feat.desc}</p>
-                    </div>
+              <div className="p-5 rounded-xl bg-[#2B1208]/90 border border-[#D49D44]/30 shadow-md space-y-2">
+                <span className="text-xs uppercase tracking-wider text-[#EEC87B] font-bold block">
+                  Trust Management
+                </span>
+                <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-1.5">
+                  <p>
+                    <span className="font-medium text-[#EEC87B]">WhatsApp: </span>
+                    <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">99 95 96 95 29</a>,{" "}
+                    <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">99 95 85 92 92</a>
+                  </p>
+                  <p>
+                    <span className="font-medium text-[#EEC87B]">Email: </span>
+                    <a href="mailto:contact@radhekrishnatapovan.org" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">contact@radhekrishnatapovan.org</a>
+                  </p>
+                  <div className="pt-1 flex items-center gap-3 text-xs">
+                    <span className="font-medium text-[#EEC87B]">Follow Us: </span>
+                    <a
+                      href="https://www.instagram.com/radhekrishna_tapovan?utm_source=qr&stkn=OGc2MHQ4ZHEzYjhv"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#FFF8E8] hover:text-[#EEC87B] transition underline underline-offset-2"
+                    >
+                      <Instagram className="h-3.5 w-3.5 text-[#EEC87B]" />
+                      <span>Instagram</span>
+                    </a>
+                    <span className="text-[#D49D44]/40">·</span>
+                    <a
+                      href="https://youtube.com/@radhekrishnathapovan?si=Slh6R9t0ZWY1l2qo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[#FFF8E8] hover:text-[#EEC87B] transition underline underline-offset-2"
+                    >
+                      <Youtube className="h-3.5 w-3.5 text-[#EEC87B]" />
+                      <span>YouTube</span>
+                    </a>
                   </div>
-                ))}
+                </div>
               </div>
             </div>
-          </Reveal>
 
-          {/* Epilogue Banner */}
-          <Reveal delay={250}>
-            <div className="p-8 rounded-2xl border border-[#D49D44]/50 bg-gradient-to-r from-[#5A1F16] via-[#2B1208] to-[#5A1F16] text-center max-w-3xl mx-auto shadow-2xl space-y-3">
-              <span className="text-xs uppercase tracking-[0.25em] text-[#EEC87B] font-bold block">
-                A Divine Abode in the Making
-              </span>
-              <p className="text-base text-[#FFF8E8]/90 font-sans italic">
-                "From the love of Radhe and Krishna, a vision is born—to create sacred spaces where every soul can experience devotion, peace, wisdom, and the presence of the Divine."
+            <div className="text-center border-t border-[#D49D44]/30 pt-6">
+              <p className="font-display text-base sm:text-lg text-[#EEC87B] italic">
+                “May the grace of the Divine be with you always, and may your devotion lead to infinite blessings for you and your family.”
               </p>
-              <div className="pt-2 font-display text-2xl text-[#EEC87B] font-medium">
-                Coming Soon – Tridevana Temple & Yogashram
-              </div>
-              <p className="text-xs text-[#EEC87B]/75 uppercase tracking-widest font-sans">
-                A journey from devotion to realization, from knowledge to experience, from seeking to becoming.
-              </p>
-              <div className="pt-3">
+              <div className="mt-6 flex justify-center">
                 <button
-                  onClick={() => handleOpenConsultation("Tridevana Project Inquiry")}
-                  className="rounded-md bg-gradient-to-r from-[#EEC87B] to-[#D49D44] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#2B1208] hover:brightness-105 transition cursor-pointer shadow-md"
+                  onClick={() => handleOpenConsultation("Connect with Temple Office")}
+                  className="rounded-md bg-gradient-to-r from-[#EEC87B] to-[#D49D44] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#2B1208] hover:brightness-105 transition cursor-pointer shadow-md inline-flex items-center gap-2"
                 >
-                  Inquire & Support Tridevana
+                  <span>Connect with Temple Office</span>
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          </div>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#D49D44]/30 bg-[#2B1208] text-[#FFF8E8] py-14">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          {/* Main Footer Links & Newsletter */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
             {/* Left: Newsletter */}
             <div className="lg:col-span-5 space-y-4">
@@ -2344,17 +2382,6 @@ export default function IndexPage() {
               <p className="text-xs text-[#EEC87B] italic">
                 "Live in devotion. Serve with love. Awaken the soul."
               </p>
-
-              <div className="pt-2 text-xs text-[#FFF8E8]/80 font-sans space-y-1">
-                <p className="text-gold font-medium">Radhe Krishna Tapovan</p>
-                <p>Door no : 444, A4 - Bulding, Aristo road</p>
-                <p>Chembukkavu, Thrissur 680005</p>
-                <p className="pt-1">
-                  <span className="text-gold font-medium">Ph: </span>
-                  <a href="tel:9995969529" className="hover:text-gold transition font-medium">99 95 96 95 29</a>,{" "}
-                  <a href="tel:9995859292" className="hover:text-gold transition font-medium">99 95 85 92 92</a>
-                </p>
-              </div>
 
               <div className="pt-2">
                 <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">
@@ -2398,16 +2425,19 @@ export default function IndexPage() {
                 <li><a href="#programs" className="hover:text-gold transition">Spiritual Journeys</a></li>
                 <li><a href="#academy" className="hover:text-gold transition">Academy</a></li>
                 <li><a href="#celebrations" className="hover:text-gold transition">Celebrations</a></li>
+                <li><a href="#women-empowerment" className="hover:text-gold transition">Woman Shakti</a></li>
                 <li><a href="#seva" className="hover:text-gold transition">Seva</a></li>
+                <li><a href="#product-gallery" className="hover:text-gold transition">Product Gallery</a></li>
                 <li><a href="#store" className="hover:text-gold transition">Store</a></li>
-                <li><a href="#life" className="hover:text-gold transition">Gallery</a></li>
+                <li><a href="#tridevana" className="hover:text-gold transition font-medium text-[#EEC87B]">Tridevana Temple &amp; Yogashram</a></li>
+                <li><a href="#temple-sponsorship" className="hover:text-gold transition">Temple Sponsorship</a></li>
                 <li><a href="#contact" className="hover:text-gold transition">Contact</a></li>
               </ul>
             </div>
 
             {/* Legal Links & Social */}
             <div className="lg:col-span-4 space-y-2">
-              <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">Legal & Information</div>
+              <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">Legal &amp; Information</div>
               <ul className="space-y-2 text-xs text-[#FFF8E8]/85 font-sans">
                 <li>
                   <button
@@ -2422,7 +2452,7 @@ export default function IndexPage() {
                     onClick={() => setLegalType("terms")}
                     className="hover:text-gold transition text-left cursor-pointer"
                   >
-                    Terms & Conditions
+                    Terms &amp; Conditions
                   </button>
                 </li>
                 <li>
@@ -2430,16 +2460,39 @@ export default function IndexPage() {
                     onClick={() => setLegalType("refund")}
                     className="hover:text-gold transition text-left cursor-pointer"
                   >
-                    Refund & Cancellation Policy
+                    Refund &amp; Cancellation Policy
                   </button>
                 </li>
               </ul>
 
               <div className="pt-4 flex items-center gap-3 text-gold">
-                <a href="#" aria-label="Instagram" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><Instagram className="h-4 w-4" /></a>
-                <a href="#" aria-label="YouTube" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><Youtube className="h-4 w-4" /></a>
-                <a href="#" aria-label="Facebook" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><Facebook className="h-4 w-4" /></a>
-                <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"><MessageCircle className="h-4 w-4" /></a>
+                <a
+                  href="https://www.instagram.com/radhekrishna_tapovan?utm_source=qr&stkn=OGc2MHQ4ZHEzYjhv"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://youtube.com/@radhekrishnathapovan?si=Slh6R9t0ZWY1l2qo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
+                >
+                  <Youtube className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://wa.me/919995969529"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                </a>
               </div>
             </div>
           </div>
