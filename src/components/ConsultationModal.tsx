@@ -150,7 +150,7 @@ export function ConsultationModal({ isOpen, onClose, defaultProgram }: Consultat
                 <option value="Sound Healing Diploma">Sound Healing Diploma</option>
                 <option value="Vedic Vastu Shastra Diploma">Vedic Vastu Shastra Diploma</option>
                 <option value="Vedic Numerology Diploma">Vedic Numerology Diploma</option>
-                <option value="Kalpalapathi Shastra Diploma">Kalpalapathi Shastra Diploma</option>
+                <option value="Kapalabhati Shastra Diploma">Kapalabhati Shastra Diploma</option>
                 <option value="Reiki Healing Diploma">Reiki Healing Diploma</option>
                 <option value="Pranic Healing Diploma">Pranic Healing Diploma</option>
                 <option value="Crystal Healing Diploma">Crystal Healing Diploma</option>

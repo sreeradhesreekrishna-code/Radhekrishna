@@ -433,8 +433,8 @@ export default function IndexPage() {
       certification: "Professional Diploma in Vedic Numerology.",
     },
     {
-      id: "kalpalapathi-shastra",
-      title: "Kalpalapathi Shastra",
+      id: "kapalabhati-shastra",
+      title: "Kapalabhati Shastra",
       sanskritName: "Samudrika Shastra",
       tagline: "Awaken Insight. Explore Ancient Wisdom. Transform Your Journey.",
       duration: "3–6 Months",
@@ -444,7 +444,7 @@ export default function IndexPage() {
       description:
         "Explore traditional concepts related to karmic patterns, ancestral influences, spiritual practices, energy and personal transformation.",
       modules: [
-        "Introduction to Kalpalapathi Shastra",
+        "Introduction to Kapalabhati Shastra",
         "Anatomy & Symbolism of the Skull",
         "Karma, Manas & Ancestral Imprints",
         "Past Life Analysis Techniques",
@@ -457,10 +457,10 @@ export default function IndexPage() {
         "Understand karmic imprints, mental tendencies (Manas), and ancestral roots",
         "Master past life analysis techniques and karmic cleansing remedies",
         "Learn rituals for spiritual protection, inner alignment, and blessings",
-        "Specialized diploma recognition in Kalpalapathi Shastra",
+        "Specialized diploma recognition in Kapalabhati Shastra",
       ],
       eligibility: "Recommended for counselors, spiritual seekers, energy healers, and Vedic researchers.",
-      certification: "Professional Diploma in Kalpalapathi Shastra.",
+      certification: "Professional Diploma in Kapalabhati Shastra.",
     },
     {
       id: "reiki-healing",
@@ -1856,13 +1856,13 @@ export default function IndexPage() {
                   </h3>
                   <div className="space-y-2 font-sans text-sm text-[#4B301B]">
                     <div>
-                      <a href="tel:9995969529" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
-                        99 95 96 95 29
+                      <a href="tel:+919995969529" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
+                        +91 99959 69529
                       </a>
                     </div>
                     <div>
-                      <a href="tel:9995859292" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
-                        99 95 85 92 92
+                      <a href="tel:+919995859292" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
+                        +91 99958 59292
                       </a>
                     </div>
                   </div>
@@ -2315,8 +2315,8 @@ export default function IndexPage() {
                 <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-1.5">
                   <p>
                     <span className="font-medium text-[#EEC87B]">WhatsApp: </span>
-                    <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">99 95 96 95 29</a>,{" "}
-                    <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">99 95 85 92 92</a>
+                    <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99959 69529</a>,{" "}
+                    <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99958 59292</a>
                   </p>
                   <p>
                     <span className="font-medium text-[#EEC87B]">Email: </span>
