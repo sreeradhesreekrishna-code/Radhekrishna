@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://radhekrishnatapovan.com/</loc>
+    <lastmod>2026-09-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://radhekrishnatapovan.com/Logo.jpeg</image:loc>
+      <image:title>Radhe Krishna Tapovan Logo</image:title>
+      <image:caption>Radhe Krishna Tapovan — Digital Sanctuary, Devotional Home, and Vedic Academy</image:caption>
+    </image:image>
+  </url>
+</urlset>

@@ -75,12 +75,43 @@ export const Route = createFileRoute("/")({
   component: IndexPage,
   head: () => ({
     meta: [
-      { title: "Radhe Krishna Tapovan — Spiritual Sanctuary & Devotional Home" },
+      { title: "Radhe Krishna Tapovan — Spiritual Sanctuary, Vedic Academy & Devotional Home" },
       {
         name: "description",
         content:
-          "Welcome to Radhe Krishna Tapovan. A sacred home where every soul is invited to experience the eternal love of Sri Radhe and Sri Krishna through devotion, meditation, seva, and joyful living.",
+          "Welcome to Radhe Krishna Tapovan (radhekrishnatapovan.com). Experience the eternal love of Sri Radhe and Sri Krishna through devotion, Vedic astrology diplomas, sound healing, Vastu, meditation retreats, and Woman Shakti empowerment in Thrissur, Kerala.",
       },
+      {
+        name: "keywords",
+        content:
+          "Radhe Krishna Tapovan, radhekrishnatapovan.com, Sri Krishna Abhirra, Radha Krishna, Krishna Consciousness, Vedic Astrology, Jyotish Shastra, Sound Healing, Nada Chikitsa, Vedic Vastu Shastra, Numerology, Meditation Sanctuary Kerala, Spiritual Healing, Woman Shakti, Satsang, Tridevana Temple, Temple Seva, Spiritual Store",
+      },
+      { property: "og:site_name", content: "Radhe Krishna Tapovan" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://radhekrishnatapovan.com/" },
+      { property: "og:title", content: "Radhe Krishna Tapovan — Spiritual Sanctuary, Vedic Academy & Devotional Home" },
+      {
+        property: "og:description",
+        content:
+          "A sacred home where every soul is invited to experience the eternal love of Sri Radhe and Sri Krishna through devotion, meditation, seva, Vedic courses, and joyful living.",
+      },
+      { property: "og:image", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { property: "og:image:secure_url", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1080" },
+      { property: "og:image:height", content: "1080" },
+      { property: "og:image:alt", content: "Radhe Krishna Tapovan Sanctuary Logo" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Radhe Krishna Tapovan — Spiritual Sanctuary & Devotional Home" },
+      {
+        name: "twitter:description",
+        content:
+          "Experience the eternal love of Sri Radhe and Sri Krishna through devotion, meditation, Vedic diplomas, and spiritual healing at Radhe Krishna Tapovan.",
+      },
+      { name: "twitter:image", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://radhekrishnatapovan.com/" },
     ],
   }),
 });
@@ -172,7 +203,7 @@ const SectionHeaderCenter = ({
   <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
     <div className="flex items-center justify-center gap-2.5 mb-2.5">
       <TempleDiya className="size-3.5 text-[#D49D44]" />
-      <span className="h-px w-8 bg-[#D49D44]/40" RE />
+      <span className="h-px w-8 bg-[#D49D44]/40" />
       <TempleDiya className="size-4 text-[#7A1717]" />
       <span className="h-px w-8 bg-[#D49D44]/40" />
       <TempleDiya className="size-3.5 text-[#D49D44]" />
@@ -1857,12 +1888,12 @@ export default function IndexPage() {
                   <div className="space-y-2 font-sans text-sm text-[#4B301B]">
                     <div>
                       <a href="tel:+919995969529" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
-                        +91 99959 69529
+                        +91 99 95 96 95 29
                       </a>
                     </div>
                     <div>
                       <a href="tel:+919995859292" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
-                        +91 99958 59292
+                        +91 99 95 85 92 92
                       </a>
                     </div>
                   </div>
@@ -1888,10 +1919,10 @@ export default function IndexPage() {
                     Reach out to us via email for general inquiries, guidance, and programs.
                   </p>
                   <a
-                    href="mailto:contact@radhekrishnatapovan.org"
+                    href="mailto:sreeradhesreekrishna@gmail.com"
                     className="font-medium text-sm text-[#7A1717] hover:text-gold transition break-all block"
                   >
-                    contact@radhekrishnatapovan.org
+                    sreeradhesreekrishna@gmail.com
                   </a>
                 </div>
                 <div className="gold-line mt-6 w-full" />
@@ -1912,11 +1943,10 @@ export default function IndexPage() {
                     Radhe Krishna Tapovan
                   </h3>
                   <div className="font-sans text-sm text-[#4B301B] leading-relaxed space-y-0.5">
-                    <p className="font-medium text-[#2B1208]">Door no : 444</p>
-                    <p>A4 - Bulding</p>
-                    <p>Aristo road, Chembukkavu</p>
-                    <p>Thrissur, Kerala</p>
-                    <p className="text-xs font-semibold text-[#7A1717] pt-1">PIN: 680005</p>
+                    <p className="font-medium text-[#2B1208]">Door no 444, Mission Quarters</p>
+                    <p>Aristo road, Eastfort</p>
+                    <p>Chembukkavu, Thrissur</p>
+                    <p className="text-xs font-semibold text-[#7A1717] pt-1">PIN: 680001</p>
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-[#A9691C]/15">
@@ -2303,8 +2333,8 @@ export default function IndexPage() {
                 </span>
                 <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-0.5">
                   <p className="font-semibold text-[#FFFDF8]">Radhe Krishna Tapovan</p>
-                  <p>Door no : 444, A4 – Building, Aristo road</p>
-                  <p>Chembukkavu, Thrissur 680005</p>
+                  <p>Door no 444, Mission Quarters, Aristo road, Eastfort</p>
+                  <p>Chembukkavu, Thrissur 680001</p>
                 </div>
               </div>
 
@@ -2315,12 +2345,12 @@ export default function IndexPage() {
                 <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-1.5">
                   <p>
                     <span className="font-medium text-[#EEC87B]">WhatsApp: </span>
-                    <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99959 69529</a>,{" "}
-                    <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99958 59292</a>
+                    <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99 95 96 95 29</a>,{" "}
+                    <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99 95 85 92 92</a>
                   </p>
                   <p>
                     <span className="font-medium text-[#EEC87B]">Email: </span>
-                    <a href="mailto:contact@radhekrishnatapovan.org" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">contact@radhekrishnatapovan.org</a>
+                    <a href="mailto:sreeradhesreekrishna@gmail.com" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">sreeradhesreekrishna@gmail.com</a>
                   </p>
                   <div className="pt-1 flex items-center gap-3 text-xs">
                     <span className="font-medium text-[#EEC87B]">Follow Us: </span>
@@ -2492,6 +2522,16 @@ export default function IndexPage() {
                   className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
                 >
                   <MessageCircle className="h-4 w-4" />
+                </a>
+                <a
+                  href={RADHE_KRISHNA_MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Google Business & Location"
+                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
+                  title="Google My Business"
+                >
+                  <MapPin className="h-4 w-4" />
                 </a>
               </div>
             </div>

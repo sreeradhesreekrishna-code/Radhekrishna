@@ -1,0 +1,9 @@
+# robots.txt for https://radhekrishnatapovan.com/
+User-agent: *
+Allow: /
+
+# Host
+Host: https://radhekrishnatapovan.com
+
+# Sitemaps
+Sitemap: https://radhekrishnatapovan.com/sitemap.xml

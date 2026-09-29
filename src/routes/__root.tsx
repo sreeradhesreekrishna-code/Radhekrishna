@@ -10,6 +10,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { SEOStructuredData } from "../components/SEOStructuredData";
 
 function NotFoundComponent() {
   return (
@@ -72,21 +73,68 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, maximum-scale=5" },
       { title: "Radhe Krishna Tapovan — Experience Divine Love & Inner Transformation" },
-      { name: "description", content: "A spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, and holistic transformation inspired by the eternal love of Radhe and Krishna." },
-      { name: "author", content: "Radhe Krishna Tapovan" },
-      { property: "og:title", content: "Radhe Krishna Tapovan — Experience Divine Love" },
-      { property: "og:description", content: "A spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, and holistic transformation." },
-      { property: "og:image", content: "/Logo.jpeg" },
+      {
+        name: "description",
+        content:
+          "A spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, and holistic transformation inspired by the eternal love of Radhe and Krishna.",
+      },
+      {
+        name: "keywords",
+        content:
+          "Radhe Krishna Tapovan, radhekrishnatapovan.com, Radhe Krishna, Radha Krishna, Spiritual Sanctuary, Vedic Astrology, Jyotish Shastra, Sound Healing, Nada Chikitsa, Vedic Vastu Shastra, Numerology, Meditation Sanctuary Kerala, Spiritual Healing, Woman Shakti, Satsang, Krishna Consciousness, Tridevana Temple, Temple Seva, Spiritual Store",
+      },
+      { name: "author", content: "Radhe Krishna Tapovan & Sri Krishna Abhirra" },
+      { name: "robots", content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" },
+      { name: "googlebot", content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" },
+      { name: "bingbot", content: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" },
+      { property: "og:site_name", content: "Radhe Krishna Tapovan" },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://radhekrishnatapovan.com/" },
+      { property: "og:title", content: "Radhe Krishna Tapovan — Experience Divine Love & Inner Transformation" },
+      {
+        property: "og:description",
+        content:
+          "A sacred spiritual sanctuary dedicated to meditation, holistic healing, Krishna Consciousness, and Vedic academy diploma programs.",
+      },
+      { property: "og:image", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { property: "og:image:secure_url", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1080" },
+      { property: "og:image:height", content: "1080" },
+      { property: "og:image:alt", content: "Radhe Krishna Tapovan Digital Sanctuary Logo" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@radhekrishnatapovan" },
+      { name: "twitter:creator", content: "@radhekrishnatapovan" },
+      { name: "twitter:url", content: "https://radhekrishnatapovan.com/" },
+      { name: "twitter:title", content: "Radhe Krishna Tapovan — Divine Love & Spiritual Sanctuary" },
+      {
+        name: "twitter:description",
+        content:
+          "A sacred spiritual sanctuary dedicated to meditation, healing, Krishna Consciousness, Vedic academy diplomas, and seva.",
+      },
+      { name: "twitter:image", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { name: "twitter:image:alt", content: "Radhe Krishna Tapovan Logo" },
+      { name: "theme-color", content: "#7A1717" },
+      { name: "msapplication-TileColor", content: "#7A1717" },
+      { name: "application-name", content: "Radhe Krishna Tapovan" },
+      { name: "apple-mobile-web-app-title", content: "Radhe Krishna Tapovan" },
+      { name: "format-detection", content: "telephone=yes" },
+      { name: "geo.region", content: "IN-KL" },
+      { name: "geo.placename", content: "Eastfort, Chembukkavu, Thrissur, Kerala, India 680001" },
+      { name: "geo.position", content: "10.515718;76.226140" },
+      { name: "ICBM", content: "10.515718, 76.226140" },
     ],
     links: [
+      { rel: "canonical", href: "https://radhekrishnatapovan.com/" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://radhekrishnatapovan.com/" },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/Logo.jpeg", type: "image/jpeg" },
       { rel: "shortcut icon", href: "/Logo.jpeg", type: "image/jpeg" },
       { rel: "apple-touch-icon", href: "/Logo.jpeg" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" },
@@ -103,6 +151,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <SEOStructuredData />
       </head>
       <body>
         {children}

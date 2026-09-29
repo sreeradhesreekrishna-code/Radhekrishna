@@ -127,7 +127,7 @@ export function ConsultationModal({ isOpen, onClose, defaultProgram }: Consultat
                   required
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 99959 69529"
+                  placeholder="+91 99 95 96 95 29"
                   className="w-full rounded-md border border-[#A9691C]/20 bg-[#FFFDF8] px-4 py-2.5 text-sm text-[#2B1208] placeholder-[#957C62] focus:border-[#D49D44] focus:outline-none"
                 />
               </div>

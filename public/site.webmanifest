@@ -1,0 +1,17 @@
+{
+  "name": "Radhe Krishna Tapovan — Digital Sanctuary",
+  "short_name": "Radhe Krishna Tapovan",
+  "description": "Welcome to Radhe Krishna Tapovan. A sacred home dedicated to Sri Radhe & Sri Krishna devotion, meditation, sound healing, Vedic sciences, and personal transformation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF8",
+  "theme_color": "#7A1717",
+  "icons": [
+    {
+      "src": "/Logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
