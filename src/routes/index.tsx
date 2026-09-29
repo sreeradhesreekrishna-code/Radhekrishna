@@ -2303,8 +2303,8 @@ export default function IndexPage() {
                 </span>
                 <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-0.5">
                   <p className="font-semibold text-[#FFFDF8]">Radhe Krishna Tapovan</p>
-                  <p>Door no : 444, A4 – Building, Aristo road</p>
-                  <p>Chembukkavu, Thrissur 680005</p>
+                  <p>door no 444, mission qouters. Aristo road, Eastfort </p>
+                  <p>Chembukkavu, Thrissur 680001</p>
                 </div>
               </div>
 
@@ -2316,11 +2316,12 @@ export default function IndexPage() {
                   <p>
                     <span className="font-medium text-[#EEC87B]">WhatsApp: </span>
                     <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99959 69529</a>,{" "}
+                    <br/>
                     <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99958 59292</a>
                   </p>
                   <p>
                     <span className="font-medium text-[#EEC87B]">Email: </span>
-                    <a href="mailto:contact@radhekrishnatapovan.org" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">contact@radhekrishnatapovan.org</a>
+                    <a href="mailto:sreeradhesreekrishna@gmail.com" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">sreeradhesreekrishna@gmail.com</a>
                   </p>
                   <div className="pt-1 flex items-center gap-3 text-xs">
                     <span className="font-medium text-[#EEC87B]">Follow Us: </span>
