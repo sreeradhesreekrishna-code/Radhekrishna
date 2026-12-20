@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import React, { useEffect, useRef, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import React, { useState } from "react";
 import heroImg from "@/assets/hero.jpg";
 import tapovanImg from "@/assets/tapovan.jpg";
 import founderImg from "@/assets/founder.jpg";
@@ -30,33 +30,34 @@ import { SacredParticles } from "@/components/SacredParticles";
 import { GalleryModal } from "@/components/GalleryModal";
 import { CourseModal, AcademyCourse } from "@/components/CourseModal";
 import productsData from "@/data/products.json";
-import { getWhatsAppUrl, getSectionWhatsAppUrl, RADHE_KRISHNA_MAPS_URL, RADHE_KRISHNA_WHATSAPP_PHONE } from "@/utils/whatsapp";
+import {
+  CULTURAL_STORE_HIGHLIGHT,
+  TEMPLE_CAFE_HIGHLIGHT,
+  TEMPLE_CAFE_MAPS_URL,
+} from "@/data/culturalStoreData";
+import {
+  getWhatsAppUrl,
+  RADHE_KRISHNA_DISPLAY_PHONE,
+  RADHE_KRISHNA_MAPS_URL,
+  RADHE_KRISHNA_SECONDARY_DISPLAY_PHONE,
+  RADHE_KRISHNA_SECONDARY_PHONE,
+  RADHE_KRISHNA_WHATSAPP_PHONE,
+} from "@/utils/whatsapp";
+import { Reveal, SectionHeaderCenter, TempleDiya } from "@/components/SacredPrimitives";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   Heart,
   Sun,
   BookOpen,
-  GraduationCap,
-  CheckCircle2,
-  ArrowRight,
-  Zap,
-  Users,
-  Compass,
   Check,
-  Calendar,
   MapPin,
   Phone,
   Mail,
-  Instagram,
-  Youtube,
-  Facebook,
   MessageCircle,
-  Menu,
-  X,
   ChevronRight,
   ChevronLeft,
   Quote,
-  ArrowUpRight,
-  ShieldCheck,
   Flower2,
   Maximize2,
   ShoppingBag,
@@ -65,273 +66,56 @@ import {
   HandHeart,
   Crown,
   Clock,
-  Home,
-  Send,
-  Gem,
-  Award,
+  ShieldCheck,
+  ExternalLink,
+  Coffee,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: IndexPage,
   head: () => ({
     meta: [
-      { title: "Radhe Krishna Tapovan — Spiritual Sanctuary, Vedic Academy & Devotional Home" },
+      { title: "Radhe Krishna Tapovan | Cultural Store (Wholesale & Retail) & Temple Cafe, Thrissur" },
       {
         name: "description",
         content:
-          "Welcome to Radhe Krishna Tapovan (radhekrishnatapovan.com). Experience the eternal love of Sri Radhe and Sri Krishna through devotion, Vedic astrology diplomas, sound healing, Vastu, meditation retreats, and Woman Shakti empowerment in Thrissur, Kerala.",
+          "Explore Radhe Krishna Tapovan in Thrissur, Kerala — featuring our Cultural Store (Wholesale & Retail Pure Leather Bags, Healing Crystals, Rudraksha, Karingali Mala, Mural Paintings, Clay Art, Candles & Traditional Foods) and Temple Cafe.",
       },
       {
         name: "keywords",
         content:
-          "Radhe Krishna Tapovan, radhekrishnatapovan.com, Sri Krishna Abhirra, Radha Krishna, Krishna Consciousness, Vedic Astrology, Jyotish Shastra, Sound Healing, Nada Chikitsa, Vedic Vastu Shastra, Numerology, Meditation Sanctuary Kerala, Spiritual Healing, Woman Shakti, Satsang, Tridevana Temple, Temple Seva, Spiritual Store",
+          "Radhe Krishna Tapovan, Cultural Store Thrissur, Temple Cafe Thrissur, Pure Leather Shop Thrissur, Wholesale and Retail Crystals Kerala, Healing Crystals Thrissur, Rudraksha Karingali Mala, Customised Clay Art, Mural Paintings Kerala, Perfumed Natural Candles",
       },
       { property: "og:site_name", content: "Radhe Krishna Tapovan" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://radhekrishnatapovan.com/" },
-      { property: "og:title", content: "Radhe Krishna Tapovan — Spiritual Sanctuary, Vedic Academy & Devotional Home" },
+      { property: "og:title", content: "Radhe Krishna Tapovan | Cultural Store (Wholesale & Retail) & Temple Cafe, Thrissur" },
       {
         property: "og:description",
         content:
-          "A sacred home where every soul is invited to experience the eternal love of Sri Radhe and Sri Krishna through devotion, meditation, seva, Vedic courses, and joyful living.",
+          "Explore Radhe Krishna Tapovan in Thrissur, Kerala — featuring our Cultural Store (Wholesale & Retail Pure Leather Bags, Healing Crystals, Rudraksha, Karingali Mala, Mural Paintings, Clay Art, Candles & Traditional Foods) and Temple Cafe.",
       },
-      { property: "og:image", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
-      { property: "og:image:secure_url", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { property: "og:image", content: "https://radhekrishnatapovan.com/cultural-store-og.jpg" },
+      { property: "og:image:secure_url", content: "https://radhekrishnatapovan.com/cultural-store-og.jpg" },
       { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:width", content: "1080" },
-      { property: "og:image:height", content: "1080" },
-      { property: "og:image:alt", content: "Radhe Krishna Tapovan Sanctuary Logo" },
+      { property: "og:image:width", content: "1408" },
+      { property: "og:image:height", content: "768" },
+      { property: "og:image:alt", content: "Radhe Krishna Tapovan Cultural Store (Wholesale & Retail) and Temple Cafe in Thrissur, Kerala" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Radhe Krishna Tapovan — Spiritual Sanctuary & Devotional Home" },
+      { name: "twitter:title", content: "Radhe Krishna Tapovan | Cultural Store (Wholesale & Retail) & Temple Cafe, Thrissur" },
       {
         name: "twitter:description",
         content:
-          "Experience the eternal love of Sri Radhe and Sri Krishna through devotion, meditation, Vedic diplomas, and spiritual healing at Radhe Krishna Tapovan.",
+          "Explore Radhe Krishna Tapovan in Thrissur, Kerala — featuring our Cultural Store (Wholesale & Retail Pure Leather Bags, Healing Crystals, Rudraksha, Karingali Mala, Mural Paintings, Clay Art, Candles & Traditional Foods) and Temple Cafe.",
       },
-      { name: "twitter:image", content: "https://radhekrishnatapovan.com/Logo.jpeg" },
+      { name: "twitter:image", content: "https://radhekrishnatapovan.com/cultural-store-og.jpg" },
+      { name: "twitter:image:alt", content: "Radhe Krishna Tapovan Cultural Store and Temple Cafe, Thrissur" },
     ],
     links: [
       { rel: "canonical", href: "https://radhekrishnatapovan.com/" },
     ],
   }),
 });
-
-/* -------- Reveal on Scroll Component -------- */
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-  as: Tag = "div",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-  as?: keyof HTMLElementTagNameMap;
-}) {
-  const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  const Comp = Tag as any;
-  return (
-    <Comp
-      ref={ref as any}
-      style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? "translateY(0)" : "translateY(24px)",
-        transition: `opacity 0.8s ${delay}ms cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s ${delay}ms cubic-bezier(0.16, 1, 0.3, 1)`,
-      }}
-      className={className}
-    >
-      {children}
-    </Comp>
-  );
-}/* -------- Traditional Temple Diya (Sacred Flame) Component -------- */
-export function TempleDiya({ className = "size-4 text-[#7A1717]" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={`inline-block shrink-0 ${className}`}
-      aria-hidden="true"
-    >
-      {/* Sacred Flame */}
-      <path
-        d="M12 2C10.5 4.5 9 6.8 9 9.5C9 11.5 10.3 13 12 13C13.7 13 15 11.5 15 9.5C15 6.8 13.5 4.5 12 2Z"
-        className="opacity-95"
-      />
-      {/* Inner flame light core */}
-      <path
-        d="M12 5.5C11.3 6.8 10.5 8 10.5 9.5C10.5 10.6 11.2 11.5 12 11.5C12.8 11.5 13.5 10.6 13.5 9.5C13.5 8 12.7 6.8 12 5.5Z"
-        fill="currentColor"
-        opacity="0.5"
-      />
-      {/* Diya Clay / Brass Oil Lamp Base */}
-      <path d="M4 14C4.5 18 8 20 12 20C16 20 19.5 18 20 14C20 13.5 19.5 13 18.8 13H5.2C4.5 13 4 13.5 4 14Z" />
-      {/* Pedestal Stand Base */}
-      <path
-        d="M9 20.5H15C15.5 20.5 16 21 16 21.5C16 22 15.5 22.5 15 22.5H9C8.5 22.5 8 22 8 21.5C8 21 8.5 20.5 9 20.5Z"
-        opacity="0.85"
-      />
-    </svg>
-  );
-}
-
-/* -------- Section Header (Centered) -------- */
-const SectionHeaderCenter = ({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle?: string;
-}) => (
-  <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-    <div className="flex items-center justify-center gap-2.5 mb-2.5">
-      <TempleDiya className="size-3.5 text-[#D49D44]" />
-      <span className="h-px w-8 bg-[#D49D44]/40" />
-      <TempleDiya className="size-4 text-[#7A1717]" />
-      <span className="h-px w-8 bg-[#D49D44]/40" />
-      <TempleDiya className="size-3.5 text-[#D49D44]" />
-    </div>
-    <h2 className="font-display text-3xl sm:text-4xl text-[#7A1717] font-normal tracking-tight">
-      {title}
-    </h2>
-    <div className="gold-line mt-4 mx-auto w-28" />
-    {subtitle && (
-      <p className="mt-3 text-sm sm:text-base text-[#4B301B] font-sans leading-relaxed">
-        {subtitle}
-      </p>
-    )}
-  </div>
-);
-
-/* -------- Decorative Gold Lotus Separator -------- */
-const SacredDivider = () => (
-  <div className="my-16 flex items-center justify-center gap-4 opacity-85">
-    <span className="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#D49D44]/60" />
-    <TempleDiya className="size-4 text-[#D49D44]" />
-    <span className="text-[#D49D44] text-xs uppercase tracking-[0.25em] font-serif font-bold">
-      RADHE RADHE
-    </span>
-    <TempleDiya className="size-4 text-[#D49D44]" />
-    <span className="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#D49D44]/60" />
-  </div>
-);
-
-/* -------- Navigation Bar -------- */
-function Navigation({ onOpenConsultation }: { onOpenConsultation: (program?: string) => void }) {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { label: "Home", href: "#hero" },
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#offerings" },
-    { label: "Journeys", href: "#programs" },
-    { label: "Academy", href: "#academy" },
-    { label: "Store", href: "#store" },
-    { label: "Seva", href: "#seva" },
-    { label: "Tridevana", href: "#tridevana" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled
-        ? "bg-[#FFFDF8]/95 backdrop-blur-md py-3 border-b border-[#A9691C]/20 shadow-sm"
-        : "bg-gradient-to-b from-[#FFFDF8]/95 via-[#FFFDF8]/60 to-transparent py-4 sm:py-5"
-        }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
-        <a href="#hero" className="group flex items-center shrink-0">
-          <img
-            src="/Logo.jpeg"
-            alt="Radhe Krishna Tapovan Logo"
-            className={`rounded-2xl object-cover border-none bg-transparent shadow-none group-hover:scale-105 transition-all duration-300 transform shrink-0 ${scrolled
-                ? "h-20 w-20 sm:h-24 sm:w-24"
-                : "h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32"
-              }`}
-          />
-        </a>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden items-center gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="text-[11px] uppercase tracking-[0.2em] text-[#4B301B] transition duration-200 hover:text-gold font-medium py-1 relative group"
-            >
-              {link.label}
-              <span className="absolute bottom-0 left-0 w-0 h-px bg-gold transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
-        </nav>
-
-        {/* Animated Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="relative text-[#4B301B] lg:hidden focus:outline-none flex flex-col items-center justify-center gap-1.5 h-9 w-9 border-none bg-transparent shadow-none p-1 transition cursor-pointer"
-          aria-label="Toggle menu"
-        >
-          <span
-            className={`h-0.5 w-5 bg-[#4B301B] rounded-full transition-all duration-300 transform origin-center ${mobileMenuOpen ? "rotate-45 translate-y-[6.5px]" : ""
-              }`}
-          />
-          <span
-            className={`h-0.5 w-5 bg-[#4B301B] rounded-full transition-all duration-300 ${mobileMenuOpen ? "opacity-0 scale-x-0" : "opacity-100"
-              }`}
-          />
-          <span
-            className={`h-0.5 w-5 bg-[#4B301B] rounded-full transition-all duration-300 transform origin-center ${mobileMenuOpen ? "-rotate-45 -translate-y-[6.5px]" : ""
-              }`}
-          />
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="border-b border-[#A9691C]/20 bg-[#FFFDF8]/98 px-6 py-6 backdrop-blur-xl lg:hidden animate-in fade-in slide-in-from-top-4 duration-300">
-          <nav className="flex flex-col gap-3 text-center">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-xs uppercase tracking-[0.25em] text-[#4B301B] hover:text-gold transition font-medium border-b border-[#A9691C]/15"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      )}
-    </header>
-  );
-}
 
 
 
@@ -600,8 +384,6 @@ export default function IndexPage() {
   const [storeModalIdx, setStoreModalIdx] = useState<number | null>(null);
   const [selectedAcademyCourse, setSelectedAcademyCourse] = useState<AcademyCourse | null>(null);
   const [activeStorePhoto, setActiveStorePhoto] = useState(0);
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
 
   const productGalleryModules = import.meta.glob<{ default: string }>(
     "@/assets/Products/*.jpeg",
@@ -672,21 +454,13 @@ export default function IndexPage() {
     setGalleryModalIdx(index);
   };
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setSubscribed(true);
-      setNewsletterEmail("");
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#FFFDF8] text-[#2B1208] selection:bg-[#D49D44]/30">
       <LoadingScreen />
-      <Navigation onOpenConsultation={handleOpenConsultation} />
+      <SiteHeader onOpenConsultation={handleOpenConsultation} />
 
-      {/* 01. HOME (HERO & 5 PILLARS) */}
-      <section id="hero" className="relative flex flex-col justify-center bg-[#FFFDF8] text-[#2B1208] pt-28 sm:pt-32 lg:pt-36 pb-8 sm:pb-12 overflow-hidden">
+      {/* 01. HOME (HERO) */}
+      <section id="hero" className="relative flex flex-col justify-center bg-[#FFFDF8] text-[#2B1208] pt-36 sm:pt-40 lg:pt-44 pb-8 sm:pb-12 overflow-hidden">
         <SacredParticles />
 
         <div className="absolute inset-0 z-0">
@@ -733,6 +507,127 @@ export default function IndexPage() {
                   <span>Visit / Get Directions</span>
                 </a>
               </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* CULTURAL STORE & TEMPLE CAFE MINI SHOWCASE */}
+      <section id="cultural-store-cafe" className="py-10 sm:py-14 bg-[#FFF8E8] border-y border-[#A9691C]/20 relative">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#A9691C] font-bold mb-1.5">
+              <TempleDiya className="size-3.5 text-[#D49D44]" />
+              <span>Thrissur Sanctuary Offerings</span>
+              <TempleDiya className="size-3.5 text-[#D49D44]" />
+            </div>
+            <h2 className="font-display text-2xl sm:text-3xl text-[#7A1717] font-normal tracking-tight">
+              Cultural Store &amp; Temple Cafe
+            </h2>
+            <div className="gold-line mt-3 mx-auto w-24" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {/* Card 1: Radhe Krishna Tapovan Cultural Store */}
+            <Reveal delay={50}>
+              <article className="group h-full rounded-2xl border border-[#A9691C]/25 bg-[#FFFFFF] shadow-sm hover:border-[#D49D44] hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#FFF8E8]">
+                    <img
+                      src={CULTURAL_STORE_HIGHLIGHT.image}
+                      alt={CULTURAL_STORE_HIGHLIGHT.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B1208]/75 via-[#2B1208]/10 to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF8]/95 border border-[#D49D44] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7A1717] shadow-xs">
+                      <ShoppingBag className="h-3 w-3 text-[#D49D44]" />
+                      <span>{CULTURAL_STORE_HIGHLIGHT.badge}</span>
+                    </span>
+                  </div>
+
+                  <div className="p-6 sm:p-7">
+                    <h3 className="font-display text-xl sm:text-2xl text-[#2B1208] font-medium group-hover:text-[#7A1717] transition">
+                      {CULTURAL_STORE_HIGHLIGHT.title}
+                    </h3>
+                    <p className="mt-2.5 font-sans text-xs sm:text-sm text-[#4B301B] leading-relaxed">
+                      {CULTURAL_STORE_HIGHLIGHT.description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {CULTURAL_STORE_HIGHLIGHT.highlights.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#D49D44]/40 bg-[#FFF8E8] px-2.5 py-0.5 text-[10px] font-semibold text-[#7A1717]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
+                  <Link
+                    to="/cultural-store"
+                    className="btn-red-luxury w-full inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] shadow-sm hover:scale-[1.01] transition-transform"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    <span>Explore Store</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+
+            {/* Card 2: Temple Cafe */}
+            <Reveal delay={100}>
+              <article className="group h-full rounded-2xl border border-[#A9691C]/25 bg-[#FFFFFF] shadow-sm hover:border-[#D49D44] hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div className="relative h-52 sm:h-56 w-full overflow-hidden bg-[#FFF8E8]">
+                    <img
+                      src={TEMPLE_CAFE_HIGHLIGHT.image}
+                      alt={TEMPLE_CAFE_HIGHLIGHT.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B1208]/75 via-[#2B1208]/10 to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF8]/95 border border-[#D49D44] px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#7A1717] shadow-xs">
+                      <Coffee className="h-3 w-3 text-[#D49D44]" />
+                      <span>{TEMPLE_CAFE_HIGHLIGHT.badge}</span>
+                    </span>
+                  </div>
+
+                  <div className="p-6 sm:p-7">
+                    <h3 className="font-display text-xl sm:text-2xl text-[#2B1208] font-medium group-hover:text-[#7A1717] transition">
+                      {TEMPLE_CAFE_HIGHLIGHT.title}
+                    </h3>
+                    <p className="mt-2.5 font-sans text-xs sm:text-sm text-[#4B301B] leading-relaxed">
+                      {TEMPLE_CAFE_HIGHLIGHT.description}
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {TEMPLE_CAFE_HIGHLIGHT.highlights.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#D49D44]/40 bg-[#FFF8E8] px-2.5 py-0.5 text-[10px] font-semibold text-[#7A1717]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
+                  <a
+                    href={TEMPLE_CAFE_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 shadow-xs"
+                  >
+                    <MapPin className="h-4 w-4 shrink-0" />
+                    <span>Visit Cafe / Get Directions</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                  </a>
+                </div>
+              </article>
             </Reveal>
           </div>
         </div>
@@ -1205,9 +1100,9 @@ export default function IndexPage() {
                         </div>
 
                         {/* Title & Tagline */}
-                        <h4 className="font-display text-xl sm:text-2xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition-colors leading-tight">
+                        <h3 className="font-display text-xl sm:text-2xl text-[#2B1208] font-bold group-hover:text-[#7A1717] transition-colors leading-tight">
                           {String(idx + 1).padStart(2, "0")}. {c.title}
-                        </h4>
+                        </h3>
 
                         <p className="mt-2 font-serif italic text-xs sm:text-sm text-[#7A1717] font-medium leading-relaxed">
                           "{c.tagline}"
@@ -1458,9 +1353,9 @@ export default function IndexPage() {
                       <span className="text-[10px] uppercase font-bold tracking-widest text-[#D49D44] bg-[#FFF8E8] px-2 py-0.5 rounded border border-[#D49D44]/30 mb-1 inline-block">
                         {prod.category}
                       </span>
-                      <h4 className="font-display text-xs sm:text-sm text-[#2B1208] font-medium group-hover:text-[#7A1717] transition leading-snug line-clamp-2">
+                      <h3 className="font-display text-xs sm:text-sm text-[#2B1208] font-medium group-hover:text-[#7A1717] transition leading-snug line-clamp-2">
                         {prod.title}
-                      </h4>
+                      </h3>
                     </div>
                     <div className="flex items-center justify-between pt-1 border-t border-[#A9691C]/10">
                       <span className="text-[10px] text-[#4B301B]/80 italic">Authentic &amp; Consecrated</span>
@@ -1545,9 +1440,9 @@ export default function IndexPage() {
                           <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#D49D44] block">
                             {storeItems[activeStorePhoto]?.subtitle || "Store Angle"}
                           </span>
-                          <h4 className="font-display text-base sm:text-lg text-[#FFFDF8] font-medium leading-snug">
+                          <p className="font-display text-base sm:text-lg text-[#FFFDF8] font-medium leading-snug">
                             {storeItems[activeStorePhoto]?.title}
-                          </h4>
+                          </p>
                         </div>
 
                         {/* Navigation Arrows for Main Photo */}
@@ -1682,35 +1577,46 @@ export default function IndexPage() {
                 </div>
 
                 {/* Store Action CTA Buttons */}
-                <div className="mt-8 pt-6 border-t border-[#A9691C]/20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <a
-                    href={getWhatsAppUrl("Store: Sacred Sanctuary Store", "Idols, Malas, Crystals, Pooja essentials")}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-red-luxury flex-1 inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-md text-center hover:scale-[1.02] transition-transform"
+                <div className="mt-8 pt-6 border-t border-[#A9691C]/20 flex flex-col gap-3">
+                  <Link
+                    to="/cultural-store"
+                    className="btn-red-luxury w-full inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-xs font-bold uppercase tracking-wider shadow-md text-center hover:scale-[1.01] transition-transform"
                   >
-                    <MessageCircle className="h-4 w-4" />
-                    <span>Inquire on WhatsApp</span>
-                  </a>
+                    <ShoppingBag className="h-4 w-4" />
+                    <span>Explore Cultural Store (Wholesale &amp; Retail)</span>
+                    <ChevronRight className="h-4 w-4" />
+                  </Link>
 
-                  <a
-                    href={RADHE_KRISHNA_MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 text-center"
-                  >
-                    <MapPin className="h-4 w-4 text-[#7A1717]" />
-                    <span>Store Location</span>
-                  </a>
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <a
+                      href={getWhatsAppUrl("Store: Sacred Sanctuary Store", "Idols, Malas, Crystals, Pooja essentials")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-md border border-[#138808]/35 bg-[#138808] text-white hover:bg-[#0f6b06] px-5 py-3 text-xs font-bold uppercase tracking-wider cursor-pointer shadow-sm text-center transition"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      <span>Inquire on WhatsApp</span>
+                    </a>
 
-                  <button
-                    type="button"
-                    onClick={() => setStoreModalIdx(activeStorePhoto)}
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[#A9691C]/30 bg-[#FFFFFF] px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[#4B301B] hover:bg-[#FFF8E8] transition duration-300 cursor-pointer text-center"
-                  >
-                    <Maximize2 className="h-3.5 w-3.5" />
-                    <span>Photos</span>
-                  </button>
+                    <a
+                      href={RADHE_KRISHNA_MAPS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D49D44] bg-[#FFF8E8] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#7A1717] hover:bg-[#D49D44] hover:text-[#2B1208] transition duration-300 text-center"
+                    >
+                      <MapPin className="h-4 w-4 text-[#7A1717]" />
+                      <span>Store Location</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => setStoreModalIdx(activeStorePhoto)}
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#A9691C]/30 bg-[#FFFFFF] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#4B301B] hover:bg-[#FFF8E8] transition duration-300 cursor-pointer text-center"
+                    >
+                      <Maximize2 className="h-3.5 w-3.5" />
+                      <span>Photos</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1885,15 +1791,27 @@ export default function IndexPage() {
                   <h3 className="font-display text-xl text-[#2B1208] font-medium mb-3">
                     Call Us
                   </h3>
-                  <div className="space-y-2 font-sans text-sm text-[#4B301B]">
+                  <div className="space-y-2.5 font-sans text-sm text-[#4B301B]">
                     <div>
-                      <a href="tel:+919995969529" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
-                        +91 99 95 96 95 29
+                      <span className="text-[11px] uppercase tracking-wider text-[#A9691C] font-bold block">
+                        Primary Phone / WhatsApp
+                      </span>
+                      <a
+                        href={`tel:+${RADHE_KRISHNA_WHATSAPP_PHONE}`}
+                        className="font-semibold text-base text-[#7A1717] hover:text-gold transition block"
+                      >
+                        {RADHE_KRISHNA_DISPLAY_PHONE}
                       </a>
                     </div>
                     <div>
-                      <a href="tel:+919995859292" className="font-semibold text-base text-[#7A1717] hover:text-gold transition block">
-                        +91 99 95 85 92 92
+                      <span className="text-[11px] uppercase tracking-wider text-[#A9691C] font-bold block">
+                        Secondary Phone
+                      </span>
+                      <a
+                        href={`tel:+${RADHE_KRISHNA_SECONDARY_PHONE}`}
+                        className="font-semibold text-base text-[#7A1717] hover:text-gold transition block"
+                      >
+                        {RADHE_KRISHNA_SECONDARY_DISPLAY_PHONE}
                       </a>
                     </div>
                   </div>
@@ -2309,244 +2227,10 @@ export default function IndexPage() {
       </section>
 
       {/* 15. COMBINED FOOTER & TEMPLE OFFICE & TRUST MANAGEMENT */}
-      <footer className="border-t border-[#D49D44]/30 bg-[#2B1208] text-[#FFF8E8] pt-14 pb-10 relative">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          {/* Temple Office & Trust Management Combined Header */}
-          <div className="mb-14 rounded-2xl border-2 border-[#D49D44]/50 bg-gradient-to-br from-[#5A1F16] via-[#2B1208] to-[#5A1F16] p-8 sm:p-12 shadow-2xl">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <span className="text-xs uppercase tracking-[0.25em] text-[#EEC87B] font-bold block mb-2">
-                Connect &amp; Contribute
-              </span>
-              <h3 className="font-display text-2xl sm:text-4xl text-[#FFF8E8] font-normal">
-                Temple Office &amp; Trust Management
-              </h3>
-              <p className="mt-2 font-sans text-sm text-[#FFF8E8]/85">
-                We warmly welcome your inquiries, donations, and other forms of support.
-              </p>
-              <div className="gold-line mt-3 mx-auto w-24" />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mb-8">
-              <div className="p-5 rounded-xl bg-[#2B1208]/90 border border-[#D49D44]/30 shadow-md space-y-2">
-                <span className="text-xs uppercase tracking-wider text-[#EEC87B] font-bold block">
-                  Temple Office Address
-                </span>
-                <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-0.5">
-                  <p className="font-semibold text-[#FFFDF8]">Radhe Krishna Tapovan</p>
-                  <p>Door no 444, Mission Quarters, Aristo road, Eastfort</p>
-                  <p>Chembukkavu, Thrissur 680001</p>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-xl bg-[#2B1208]/90 border border-[#D49D44]/30 shadow-md space-y-2">
-                <span className="text-xs uppercase tracking-wider text-[#EEC87B] font-bold block">
-                  Trust Management
-                </span>
-                <div className="font-sans text-sm text-[#FFF8E8]/90 space-y-1.5">
-                  <p>
-                    <span className="font-medium text-[#EEC87B]">WhatsApp: </span>
-                    <a href="https://wa.me/919995969529" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99 95 96 95 29</a>,{" "}
-                    <a href="https://wa.me/919995859292" target="_blank" rel="noopener noreferrer" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">+91 99 95 85 92 92</a>
-                  </p>
-                  <p>
-                    <span className="font-medium text-[#EEC87B]">Email: </span>
-                    <a href="mailto:sreeradhesreekrishna@gmail.com" className="text-[#FFF8E8] hover:text-[#EEC87B] font-semibold transition">sreeradhesreekrishna@gmail.com</a>
-                  </p>
-                  <div className="pt-1 flex items-center gap-3 text-xs">
-                    <span className="font-medium text-[#EEC87B]">Follow Us: </span>
-                    <a
-                      href="https://www.instagram.com/radhekrishna_tapovan?utm_source=qr&stkn=OGc2MHQ4ZHEzYjhv"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#FFF8E8] hover:text-[#EEC87B] transition underline underline-offset-2"
-                    >
-                      <Instagram className="h-3.5 w-3.5 text-[#EEC87B]" />
-                      <span>Instagram</span>
-                    </a>
-                    <span className="text-[#D49D44]/40">·</span>
-                    <a
-                      href="https://youtube.com/@radhekrishnathapovan?si=Slh6R9t0ZWY1l2qo"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#FFF8E8] hover:text-[#EEC87B] transition underline underline-offset-2"
-                    >
-                      <Youtube className="h-3.5 w-3.5 text-[#EEC87B]" />
-                      <span>YouTube</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="text-center border-t border-[#D49D44]/30 pt-6">
-              <p className="font-display text-base sm:text-lg text-[#EEC87B] italic">
-                “May the grace of the Divine be with you always, and may your devotion lead to infinite blessings for you and your family.”
-              </p>
-              <div className="mt-6 flex justify-center">
-                <button
-                  onClick={() => handleOpenConsultation("Connect with Temple Office")}
-                  className="rounded-md bg-gradient-to-r from-[#EEC87B] to-[#D49D44] px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-[#2B1208] hover:brightness-105 transition cursor-pointer shadow-md inline-flex items-center gap-2"
-                >
-                  <span>Connect with Temple Office</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Main Footer Links & Newsletter */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-            {/* Left: Newsletter */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/Logo.jpeg"
-                  alt="Radhe Krishna Tapovan Logo"
-                  className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover border-none bg-transparent shadow-none shrink-0"
-                />
-                <div className="font-display text-base tracking-[0.15em] text-[#EEC87B] font-medium">
-                  RADHE KRISHNA TAPOVAN
-                </div>
-              </div>
-
-              <p className="text-xs text-[#EEC87B] italic">
-                "Live in devotion. Serve with love. Awaken the soul."
-              </p>
-
-              <div className="pt-2">
-                <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-2">
-                  Stay Connected
-                </div>
-                <p className="text-xs text-[#FFF8E8]/70 leading-relaxed mb-3">
-                  Receive spiritual updates, event information, inspiration, and retreat news from the Tapovan.
-                </p>
-                {subscribed ? (
-                  <div className="p-3 rounded border border-gold/50 bg-gold/15 text-xs text-[#EEC87B] font-semibold">
-                    Hari Om! Thank you for subscribing to our sacred updates.
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubscribe} className="flex gap-2">
-                    <input
-                      type="email"
-                      required
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      placeholder="Your email address"
-                      className="rounded-md border border-[#D49D44]/40 bg-[#5A1F16] px-3.5 py-2 text-xs text-[#FFF8E8] placeholder-[#FFF8E8]/50 focus:border-gold focus:outline-none w-full"
-                    />
-                    <button
-                      type="submit"
-                      className="rounded-md bg-gold px-4 py-2 text-xs uppercase font-bold tracking-wider text-[#2B1208] hover:bg-[#EEC87B] transition cursor-pointer shrink-0"
-                    >
-                      Subscribe
-                    </button>
-                  </form>
-                )}
-              </div>
-            </div>
-
-            {/* Quick Links */}
-            <div className="lg:col-span-3 space-y-2">
-              <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">Quick Links</div>
-              <ul className="space-y-2 text-xs text-[#FFF8E8]/85 font-sans">
-                <li><a href="#hero" className="hover:text-gold transition">Home</a></li>
-                <li><a href="#about" className="hover:text-gold transition">Our Tapovan</a></li>
-                <li><a href="#offerings" className="hover:text-gold transition">Experience</a></li>
-                <li><a href="#programs" className="hover:text-gold transition">Spiritual Journeys</a></li>
-                <li><a href="#academy" className="hover:text-gold transition">Academy</a></li>
-                <li><a href="#celebrations" className="hover:text-gold transition">Celebrations</a></li>
-                <li><a href="#women-empowerment" className="hover:text-gold transition">Woman Shakti</a></li>
-                <li><a href="#seva" className="hover:text-gold transition">Seva</a></li>
-                <li><a href="#product-gallery" className="hover:text-gold transition">Product Gallery</a></li>
-                <li><a href="#store" className="hover:text-gold transition">Store</a></li>
-                <li><a href="#tridevana" className="hover:text-gold transition font-medium text-[#EEC87B]">Tridevana Temple &amp; Yogashram</a></li>
-                <li><a href="#temple-sponsorship" className="hover:text-gold transition">Temple Sponsorship</a></li>
-                <li><a href="#contact" className="hover:text-gold transition">Contact</a></li>
-              </ul>
-            </div>
-
-            {/* Legal Links & Social */}
-            <div className="lg:col-span-4 space-y-2">
-              <div className="text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-3">Legal &amp; Information</div>
-              <ul className="space-y-2 text-xs text-[#FFF8E8]/85 font-sans">
-                <li>
-                  <button
-                    onClick={() => setLegalType("privacy")}
-                    className="hover:text-gold transition text-left cursor-pointer"
-                  >
-                    Privacy Policy
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => setLegalType("terms")}
-                    className="hover:text-gold transition text-left cursor-pointer"
-                  >
-                    Terms &amp; Conditions
-                  </button>
-                </li>
-                <li>
-                  <button
-                    onClick={() => setLegalType("refund")}
-                    className="hover:text-gold transition text-left cursor-pointer"
-                  >
-                    Refund &amp; Cancellation Policy
-                  </button>
-                </li>
-              </ul>
-
-              <div className="pt-4 flex items-center gap-3 text-gold">
-                <a
-                  href="https://www.instagram.com/radhekrishna_tapovan?utm_source=qr&stkn=OGc2MHQ4ZHEzYjhv"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
-                >
-                  <Instagram className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://youtube.com/@radhekrishnathapovan?si=Slh6R9t0ZWY1l2qo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
-                >
-                  <Youtube className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://wa.me/919995969529"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                </a>
-                <a
-                  href={RADHE_KRISHNA_MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Google Business & Location"
-                  className="p-2 border border-gold/30 rounded hover:bg-gold hover:text-[#2B1208] transition"
-                  title="Google My Business"
-                >
-                  <MapPin className="h-4 w-4" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-12 pt-6 border-t border-[#D49D44]/20 flex flex-col sm:flex-row items-center justify-between text-xs text-[#FFF8E8]/60 gap-3">
-            <div>
-              © 2025 Radhe Krishna Tapovan. All Rights Reserved.
-            </div>
-            <div className="text-[#EEC87B] font-medium tracking-widest font-serif">
-              ॥ Radhe Radhe · Hare Krishna ॥
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter
+        onOpenConsultation={handleOpenConsultation}
+        onOpenLegal={(type) => setLegalType(type)}
+      />
 
       {/* Interactive Modals */}
       <ConsultationModal

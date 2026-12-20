@@ -36,9 +36,9 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           alt="Radhe Krishna Tapovan Logo"
           className="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl object-cover border-none shadow-lg mb-5"
         />
-        <h1 className="font-display text-lg tracking-[0.2em] text-[#7A1717] font-medium">
+        <p className="font-display text-lg tracking-[0.2em] text-[#7A1717] font-medium">
           RADHE KRISHNA TAPOVAN
-        </h1>
+        </p>
         <p className="text-xs uppercase tracking-[0.25em] text-[#A9691C] mt-1">
           ॥ Radhe Radhe · Hare Krishna ॥
         </p>

@@ -3,13 +3,29 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://radhekrishnatapovan.com/</loc>
-    <lastmod>2026-09-29</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
+      <image:loc>https://radhekrishnatapovan.com/cultural-store-og.jpg</image:loc>
+      <image:title>Radhe Krishna Tapovan Cultural Store &amp; Temple Cafe, Thrissur</image:title>
+      <image:caption>Radhe Krishna Tapovan in Thrissur — Cultural Store (Wholesale &amp; Retail) &amp; Temple Cafe</image:caption>
+    </image:image>
+    <image:image>
       <image:loc>https://radhekrishnatapovan.com/Logo.jpeg</image:loc>
       <image:title>Radhe Krishna Tapovan Logo</image:title>
-      <image:caption>Radhe Krishna Tapovan — Digital Sanctuary, Devotional Home, and Vedic Academy</image:caption>
+      <image:caption>Radhe Krishna Tapovan — Digital Sanctuary, Cultural Store, Temple Cafe, and Vedic Academy</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://radhekrishnatapovan.com/cultural-store</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://radhekrishnatapovan.com/cultural-store-og.jpg</image:loc>
+      <image:title>Radhe Krishna Tapovan Cultural Store (Wholesale &amp; Retail)</image:title>
+      <image:caption>Pure Leather Collection, Healing Crystals, Spiritual Malas, Terracotta Clay Art, Kerala Mural Paintings, Home Fragrance, Silver Jewellery &amp; Traditional Foods</image:caption>
     </image:image>
   </url>
 </urlset>

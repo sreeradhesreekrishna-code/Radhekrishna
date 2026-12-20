@@ -3,6 +3,8 @@ import whatsappData from "@/data/whatsappMessages.json";
 export const RADHE_KRISHNA_MAPS_URL = whatsappData.mapsUrl;
 export const RADHE_KRISHNA_WHATSAPP_PHONE = whatsappData.whatsappPhone;
 export const RADHE_KRISHNA_DISPLAY_PHONE = whatsappData.whatsappDisplayPhone;
+export const RADHE_KRISHNA_SECONDARY_PHONE = whatsappData.secondaryPhone;
+export const RADHE_KRISHNA_SECONDARY_DISPLAY_PHONE = whatsappData.secondaryDisplayPhone;
 export const RADHE_KRISHNA_EMAIL = whatsappData.email;
 
 /**
